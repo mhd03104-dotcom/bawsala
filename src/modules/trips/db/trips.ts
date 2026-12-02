@@ -24,3 +24,10 @@ export async function listCurrent(db: Db, agencyId: string, today: string): Prom
   if (error) throw error;
   return (data ?? []).map((r) => ({ ...r, price: Number(r.price) }) as Trip);
 }
+
+export async function byIds(db: Db, ids: string[]): Promise<Map<string, Trip>> {
+  if (!ids.length) return new Map();
+  const { data, error } = await db.from("trips").select(COLS).in("id", ids);
+  if (error) throw error;
+  return new Map((data ?? []).map((r) => [r.id as string, { ...r, price: Number(r.price) } as Trip]));
+}

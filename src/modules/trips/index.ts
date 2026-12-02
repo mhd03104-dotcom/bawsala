@@ -9,7 +9,7 @@ import { insertTrip } from "./db/trips";
 import { validateTrip, type NewTrip, type Trip, type TripError } from "./domain/trip";
 
 export { TRIP_KINDS, parseTripForm, type Trip, type TripKind, type NewTrip, type TripError } from "./domain/trip";
-export { listCurrent as listCurrentTrips } from "./db/trips";
+export { listCurrent as listCurrentTrips, byIds as getTrips } from "./db/trips";
 
 export async function createTrip(
   db: Db,

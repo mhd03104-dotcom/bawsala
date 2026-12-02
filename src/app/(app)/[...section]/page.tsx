@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 // Sidebar pages that arrive in Phase 2. Anything else is a real 404.
-const COMING = ["calendar", "pilgrims", "logistics", "payments", "agents", "docs", "returns", "settings", "help", "support"] as const;
+const COMING = ["calendar", "logistics", "agents", "docs", "returns", "settings", "help", "support"] as const;
 
 export default async function ComingSoon({ params }: { params: Promise<{ section: string[] }> }) {
   const [first] = (await params).section;

@@ -1,6 +1,8 @@
 import type { Db } from "@/shared/supabase/server";
 
 export type PaymentRow = { id: string; booking_id: string; amount: number; method: string; paid_at: string; receipt_no: number };
+const COLS = "id, booking_id, amount, method, paid_at, receipt_no";
+const num = (p: Record<string, unknown>) => ({ ...p, amount: Number(p.amount) }) as PaymentRow;
 
 export async function paidByBooking(db: Db, bookingIds: string[]): Promise<Map<string, number>> {
   const out = new Map<string, number>();
@@ -14,10 +16,29 @@ export async function paidByBooking(db: Db, bookingIds: string[]): Promise<Map<s
 export async function latest(db: Db, agencyId: string, limit = 6): Promise<PaymentRow[]> {
   const { data, error } = await db
     .from("payments")
-    .select("id, booking_id, amount, method, paid_at, receipt_no")
+    .select(COLS)
     .eq("agency_id", agencyId)
     .order("created_at", { ascending: false })
     .limit(limit);
   if (error) throw error;
-  return (data ?? []).map((p) => ({ ...p, amount: Number(p.amount) }) as PaymentRow);
+  return (data ?? []).map(num);
+}
+
+export async function forBookings(db: Db, bookingIds: string[]): Promise<PaymentRow[]> {
+  if (!bookingIds.length) return [];
+  const { data, error } = await db.from("payments").select(COLS).in("booking_id", bookingIds).order("created_at");
+  if (error) throw error;
+  return (data ?? []).map(num);
+}
+
+export async function byId(db: Db, id: string): Promise<PaymentRow | null> {
+  const { data, error } = await db.from("payments").select(COLS).eq("id", id).maybeSingle();
+  if (error) throw error;
+  return data ? num(data) : null;
+}
+
+export async function insert(db: Db, agencyId: string, p: { booking_id: string; amount: number; method: string }) {
+  const { data, error } = await db.from("payments").insert({ ...p, agency_id: agencyId }).select(COLS).single();
+  if (error) throw error;
+  return num(data);
 }
