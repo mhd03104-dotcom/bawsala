@@ -1,0 +1,149 @@
+{
+  "brand": {
+    "tagline": "La boussole de votre agence de voyage"
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "calendar": "Calendrier de saison",
+    "groups": "Groupes",
+    "pilgrims": "Pèlerins",
+    "logistics": "Chambres & bus",
+    "payments": "Paiements",
+    "agents": "Sous-agents",
+    "docs": "Contrats",
+    "returns": "Retours",
+    "settings": "Paramètres",
+    "help": "Aide",
+    "support": "Support WhatsApp",
+    "menu": "Menu",
+    "search": "Rechercher un pèlerin, un passeport ou un groupe",
+    "newPilgrim": "Nouveau pèlerin",
+    "logout": "Déconnexion",
+    "language": "Langue",
+    "theme": "Changer le thème",
+    "notifications": "Notifications",
+    "allGroups": "Tous les groupes"
+  },
+  "auth": {
+    "loginTitle": "Connexion",
+    "loginSub": "Accédez à l'espace de votre agence.",
+    "signupTitle": "Créer un compte",
+    "signupSub": "Un compte pour vous, puis vous créez votre agence.",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "passwordHint": "8 caractères minimum",
+    "login": "Se connecter",
+    "signup": "Créer le compte",
+    "noAccount": "Pas encore de compte ?",
+    "haveAccount": "Déjà un compte ?",
+    "checkEmail": "Vérifiez votre boîte mail : nous vous avons envoyé un lien pour confirmer votre compte.",
+    "badLogin": "E-mail ou mot de passe incorrect. Vérifiez et réessayez.",
+    "signupFailed": "Le compte n'a pas pu être créé. Vérifiez l'e-mail et le mot de passe, puis réessayez.",
+    "notConfigured": "La base de données n'est pas encore branchée. Ajoutez les clés Supabase dans .env.local."
+  },
+  "onboarding": {
+    "title": "Créez votre agence",
+    "sub": "Ces informations apparaissent sur vos contrats et vos reçus.",
+    "name": "Nom de l'agence",
+    "country": "Pays",
+    "currency": "Monnaie",
+    "license": "Numéro d'agrément",
+    "licenseHint": "Optionnel, vous pourrez l'ajouter plus tard",
+    "create": "Créer l'agence",
+    "failed": "L'agence n'a pas pu être créée. Réessayez dans un instant."
+  },
+  "countries": {
+    "DZ": "Algérie",
+    "QA": "Qatar",
+    "AE": "Émirats arabes unis",
+    "SA": "Arabie saoudite",
+    "MA": "Maroc",
+    "TN": "Tunisie",
+    "OM": "Oman",
+    "KW": "Koweït",
+    "BH": "Bahreïn"
+  },
+  "dashboard": {
+    "hello": "Bonjour, {agency}",
+    "sub": "Saison Omra 1448",
+    "fix": "À régler avant le départ",
+    "nothingToFix": "Rien à régler pour l'instant.",
+    "ready": "Prêts à partir",
+    "balances": "Soldes à encaisser",
+    "nextVisa": "Prochaine demande de visa",
+    "departures": "Prochains départs",
+    "noDepartures": "Aucun groupe pour l'instant.",
+    "createFirst": "Créer votre premier groupe",
+    "keyDates": "Dates clés de la saison",
+    "lastVisa": "Dernière émission de visa",
+    "lastEntry": "Dernière entrée en Arabie",
+    "lastExit": "Dernière sortie",
+    "activity": "Derniers paiements",
+    "noActivity": "Les paiements apparaîtront ici.",
+    "days": "{n, plural, one {# jour} other {# jours}}",
+    "seats": "{a}/{b} places",
+    "issue": {
+      "passport": "Passeport expire trop tôt (6 mois requis)",
+      "vaccine": "Vaccin méningite ACWY manquant",
+      "photo": "Photo manquante",
+      "brn": "Référence d'hôtel {hotel} manquante"
+    },
+    "open": "Ouvrir",
+    "methods": {
+      "cash": "Espèces",
+      "transfer": "Virement",
+      "ccp": "CCP",
+      "card": "Carte",
+      "other": "Autre"
+    },
+    "receipt": "Reçu n° {n}",
+    "amount": "Montant",
+    "method": "Mode"
+  },
+  "groups": {
+    "title": "Groupes",
+    "sub": "Chaque départ, avec sa fenêtre de visa.",
+    "new": "Nouveau groupe",
+    "empty": "Aucun groupe. Créez votre premier départ.",
+    "name": "Nom du groupe",
+    "namePh": "Ramadan · Groupe A",
+    "kind": "Type de voyage",
+    "kinds": {
+      "umrah": "Omra",
+      "hajj": "Hajj",
+      "tour": "Voyage organisé",
+      "other": "Autre"
+    },
+    "departure": "Date de départ",
+    "return": "Date de retour",
+    "capacity": "Nombre de places",
+    "price": "Prix du forfait",
+    "flight": "Vol",
+    "flightPh": "ALG → JED · 09:40",
+    "makkah": "Hôtel à La Mecque",
+    "madinah": "Hôtel à Médine",
+    "guide": "Guide",
+    "create": "Créer le groupe",
+    "cancel": "Annuler",
+    "visaWindow": "Fenêtre visa",
+    "errors": {
+      "name": "Donnez un nom au groupe.",
+      "dates": "La date de retour doit être après la date de départ.",
+      "capacity": "Le nombre de places doit être entre 1 et 500.",
+      "price": "Le prix ne peut pas être négatif.",
+      "saved": "Le groupe n'a pas pu être enregistré. Réessayez."
+    }
+  },
+  "visa": {
+    "future": "Ouvre dans {n, plural, one {# jour} other {# jours}}",
+    "open": "Ouverte · {n, plural, one {# jour restant} other {# jours restants}}",
+    "late": "Fermée · visa en retard",
+    "done": "Départ passé",
+    "impossible": "Impossible : après la date limite saoudienne",
+    "notUmrah": "—"
+  },
+  "common": {
+    "soon": "Cette page arrive dans la prochaine étape.",
+    "demo": "Version de construction"
+  }
+}

@@ -1,0 +1,26 @@
+import type { Db } from "@/shared/supabase/server";
+import type { NewTrip, Trip } from "../domain/trip";
+
+const COLS = "id, agency_id, kind, name, departure_date, return_date, capacity, price, currency, flight";
+
+export async function insertTrip(db: Db, agencyId: string, currency: string, t: NewTrip): Promise<Trip> {
+  const { data, error } = await db
+    .from("trips")
+    .insert({ ...t, agency_id: agencyId, currency })
+    .select(COLS)
+    .single();
+  if (error) throw error;
+  return data as Trip;
+}
+
+/** Trips that have not come back yet, soonest first. */
+export async function listCurrent(db: Db, agencyId: string, today: string): Promise<Trip[]> {
+  const { data, error } = await db
+    .from("trips")
+    .select(COLS)
+    .eq("agency_id", agencyId)
+    .gte("return_date", today)
+    .order("departure_date");
+  if (error) throw error;
+  return (data ?? []).map((r) => ({ ...r, price: Number(r.price) }) as Trip);
+}

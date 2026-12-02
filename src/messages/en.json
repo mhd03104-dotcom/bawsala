@@ -1,0 +1,149 @@
+{
+  "brand": {
+    "tagline": "The compass for your travel agency"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "calendar": "Season calendar",
+    "groups": "Groups",
+    "pilgrims": "Pilgrims",
+    "logistics": "Rooms & buses",
+    "payments": "Payments",
+    "agents": "Sub-agents",
+    "docs": "Contracts",
+    "returns": "Returns",
+    "settings": "Settings",
+    "help": "Help",
+    "support": "WhatsApp support",
+    "menu": "Menu",
+    "search": "Search pilgrim, passport or group",
+    "newPilgrim": "New pilgrim",
+    "logout": "Log out",
+    "language": "Language",
+    "theme": "Switch theme",
+    "notifications": "Notifications",
+    "allGroups": "All groups"
+  },
+  "auth": {
+    "loginTitle": "Log in",
+    "loginSub": "Open your agency's workspace.",
+    "signupTitle": "Create an account",
+    "signupSub": "An account for you first, then you create your agency.",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "login": "Log in",
+    "signup": "Create account",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "checkEmail": "Check your inbox: we sent you a link to confirm your account.",
+    "badLogin": "That email or password is not right. Check them and try again.",
+    "signupFailed": "The account couldn't be created. Check the email and password, then try again.",
+    "notConfigured": "The database isn't connected yet. Add the Supabase keys to .env.local."
+  },
+  "onboarding": {
+    "title": "Create your agency",
+    "sub": "This appears on your contracts and receipts.",
+    "name": "Agency name",
+    "country": "Country",
+    "currency": "Currency",
+    "license": "Licence number",
+    "licenseHint": "Optional, you can add it later",
+    "create": "Create agency",
+    "failed": "The agency couldn't be created. Try again in a moment."
+  },
+  "countries": {
+    "DZ": "Algeria",
+    "QA": "Qatar",
+    "AE": "United Arab Emirates",
+    "SA": "Saudi Arabia",
+    "MA": "Morocco",
+    "TN": "Tunisia",
+    "OM": "Oman",
+    "KW": "Kuwait",
+    "BH": "Bahrain"
+  },
+  "dashboard": {
+    "hello": "Hello, {agency}",
+    "sub": "Umrah season 1448",
+    "fix": "Fix before departure",
+    "nothingToFix": "Nothing to fix right now.",
+    "ready": "Ready to travel",
+    "balances": "Balances to collect",
+    "nextVisa": "Next visa request",
+    "departures": "Next departures",
+    "noDepartures": "No groups yet.",
+    "createFirst": "Create your first group",
+    "keyDates": "Season key dates",
+    "lastVisa": "Last visa issue",
+    "lastEntry": "Last entry to Saudi Arabia",
+    "lastExit": "Last exit",
+    "activity": "Latest payments",
+    "noActivity": "Payments will show up here.",
+    "days": "{n, plural, one {# day} other {# days}}",
+    "seats": "{a}/{b} seats",
+    "issue": {
+      "passport": "Passport expires too early (6 months needed)",
+      "vaccine": "Meningitis ACWY vaccine missing",
+      "photo": "Photo missing",
+      "brn": "{hotel} booking reference missing"
+    },
+    "open": "Open",
+    "methods": {
+      "cash": "Cash",
+      "transfer": "Bank transfer",
+      "ccp": "CCP",
+      "card": "Card",
+      "other": "Other"
+    },
+    "receipt": "Receipt no. {n}",
+    "amount": "Amount",
+    "method": "Method"
+  },
+  "groups": {
+    "title": "Groups",
+    "sub": "Every departure, with its visa window.",
+    "new": "New group",
+    "empty": "No groups yet. Create your first departure.",
+    "name": "Group name",
+    "namePh": "Ramadan · Group A",
+    "kind": "Trip type",
+    "kinds": {
+      "umrah": "Umrah",
+      "hajj": "Hajj",
+      "tour": "Organised trip",
+      "other": "Other"
+    },
+    "departure": "Departure date",
+    "return": "Return date",
+    "capacity": "Seats",
+    "price": "Package price",
+    "flight": "Flight",
+    "flightPh": "ALG → JED · 09:40",
+    "makkah": "Makkah hotel",
+    "madinah": "Madinah hotel",
+    "guide": "Guide",
+    "create": "Create group",
+    "cancel": "Cancel",
+    "visaWindow": "Visa window",
+    "errors": {
+      "name": "Give the group a name.",
+      "dates": "The return date must be after the departure date.",
+      "capacity": "Seats must be between 1 and 500.",
+      "price": "The price can't be negative.",
+      "saved": "The group couldn't be saved. Try again."
+    }
+  },
+  "visa": {
+    "future": "Opens in {n, plural, one {# day} other {# days}}",
+    "open": "Open · {n, plural, one {# day left} other {# days left}}",
+    "late": "Closed · visa late",
+    "done": "Departure passed",
+    "impossible": "Impossible: after the Saudi cut-off",
+    "notUmrah": "—"
+  },
+  "common": {
+    "soon": "This page comes in the next step.",
+    "demo": "Build version"
+  }
+}

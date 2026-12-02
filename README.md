@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bawsala
 
-## Getting Started
+La boussole de votre agence de voyage · بوصلة وكالتك السياحية · The compass for your travel agency.
 
-First, run the development server:
+Back-office software for travel agencies, Umrah first. Next.js + Supabase, built as a **modular monolith**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## What works now (Phase 1 · Foundation)
+
+- Sign up, log in, log out; email confirmation link
+- Create your agency (name, country, currency, licence number); the creator becomes its owner
+- French, Arabic and English, switchable from the top bar; Arabic flips the whole layout right-to-left
+- App frame: top bar, sidebar (slides in from the menu icon on phones), light and dark theme
+- Dashboard: what to fix before departure, % ready, balances, next visa request, departures, Saudi season dates, latest payments
+- Groups: list, create (with Makkah/Madinah hotels and guide for Umrah/Hajj), group page with its visa window
+- Database with row-level security: an agency only ever sees its own data; payments can't be edited or deleted
+
+Pilgrims, payments, rooming, contracts, sub-agents and returns screens are Phase 2.
+
+## Folder layout
+
+```
+src/
+  app/                 pages; may combine several modules
+  modules/<module>/    index.ts = the only thing other code may import
+    domain/            rules (no database)
+    db/                queries on the tables this module owns
+    actions/           server actions
+    ui/                module-specific components
+  shared/              ui, i18n, supabase client, events, utils (no business rules)
+  messages/            fr.json, ar.json, en.json
+supabase/migrations/   database schema
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Modules: accounts, customers, trips, bookings, finance, subagents, documents, messages (core) and umrah (specialised).
+Each table belongs to one module (listed at the top of the migration). Side effects go through events in `src/shared/events`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run it on your computer
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Install Node.js 20 or newer.
+2. Create a free project at supabase.com.
+3. In Supabase, open **SQL Editor**, paste the whole of `supabase/migrations/0001_foundation.sql` and click **Run**.
+4. In Supabase, **Authentication → URL Configuration**: set Site URL to `http://localhost:3000` (later `https://bawsala.live`) and add `http://localhost:3000/auth/callback` to Redirect URLs.
+5. Copy `.env.example` to `.env.local` and paste your Project URL and anon/publishable key (Project Settings → API).
+6. Run:
 
-## Learn More
+```
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open http://localhost:3000, create an account, then your agency.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Put it online
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push to GitHub, import the repository in Vercel, add the same three environment variables (with `NEXT_PUBLIC_SITE_URL=https://bawsala.live`), deploy, then point bawsala.live to Vercel.
