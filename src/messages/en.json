@@ -215,7 +215,8 @@
       "price": "The price can't be negative.",
       "booked": "This pilgrim is already in that group.",
       "bookingSaved": "The booking couldn't be saved. Try again."
-    }
+    },
+    "contract": "Contract"
   },
   "payments": {
     "title": "Payments",
@@ -261,5 +262,186 @@
     "sign": "Agency stamp and signature",
     "print": "Print",
     "back": "Back to the file"
+  },
+  "group": {
+    "pilgrims": "Pilgrims in this group",
+    "noPilgrims": "No pilgrims in this group yet.",
+    "addPilgrim": "Add pilgrim",
+    "tools": "Group tools",
+    "rooming": "Rooming list",
+    "bus": "Bus seating",
+    "export": "Nusuk export (CSV)",
+    "returns": "Returns",
+    "whatsapp": "Message families",
+    "copy": "Copy message",
+    "copied": "Copied",
+    "sendAll": "Send by WhatsApp",
+    "noPhone": "No number",
+    "hotels": "Hotels and Nusuk references",
+    "brnMakkah": "Makkah hotel reference (BRN)",
+    "brnMadinah": "Madinah hotel reference (BRN)",
+    "save": "Save",
+    "saved": "Saved",
+    "soldBy": "Sold by",
+    "direct": "Direct",
+    "seats": "{a}/{b} seats",
+    "readyCount": "{n} ready",
+    "waHint": "Each button opens WhatsApp with the message already written for that family.",
+    "contract": "Contract"
+  },
+  "rooming": {
+    "title": "Rooming list",
+    "sub": "Families together, men and women apart, by the room each pilgrim paid for.",
+    "room": "Room {n}",
+    "kinds": {
+      "family": "{f} family",
+      "men": "Men",
+      "women": "Women"
+    },
+    "beds": "{a}/{b} beds",
+    "summary": "{rooms} rooms · {guests} pilgrims · {beds} beds",
+    "print": "Print",
+    "empty": "No pilgrims to house yet.",
+    "sizes": {
+      "1": "Single",
+      "2": "Double",
+      "3": "Triple",
+      "4": "Quad",
+      "5": "5 beds",
+      "6": "6 beds"
+    },
+    "hotel": "Hotel"
+  },
+  "bus": {
+    "title": "Bus seating",
+    "sub": "Seat 1 is for the guide. Families sit together.",
+    "bus": "Bus {n}",
+    "seatsPer": "Seats per bus",
+    "apply": "Apply",
+    "print": "Print",
+    "empty": "No pilgrims to seat yet."
+  },
+  "contract": {
+    "title": "Travel contract",
+    "titleAr": "عقد رحلة",
+    "print": "Print",
+    "parties": "Between the agency and the traveller",
+    "agency": "Agency",
+    "license": "Licence no.",
+    "traveller": "Traveller",
+    "passport": "Passport",
+    "programme": "Programme",
+    "dates": "Dates",
+    "flight": "Flight",
+    "hotels": "Accommodation",
+    "room": "Room",
+    "included": "Included",
+    "includedText": "Visa, insurance, transport between the airport and the holy cities, a guide throughout.",
+    "price": "Total price",
+    "paid": "Already paid",
+    "balance": "Left to pay",
+    "cancel": "Cancellation",
+    "cancelText": "Refund terms follow the regulations in force; any change to the programme is given to the traveller in writing.",
+    "signAgency": "Agency stamp and signature",
+    "signTraveller": "Traveller's signature",
+    "noBooking": "This pilgrim isn't in a group yet: add them to one to create their contract.",
+    "back": "Back to the file",
+    "date": "Signed on"
+  },
+  "returns": {
+    "title": "Returns",
+    "sub": "Check every pilgrim in on the way home. An unreported overstay can cost the agency up to SAR 100,000.",
+    "none": "No group has left yet.",
+    "back": "Back",
+    "notBack": "Not back yet",
+    "mark": "Mark as back",
+    "undo": "Undo",
+    "count": "{a} of {b} back",
+    "report": "Not back yet: list",
+    "reportHint": "Copy this list for your report.",
+    "allBack": "Everyone is back.",
+    "returnDate": "Planned return"
+  },
+  "calendar": {
+    "title": "Season calendar",
+    "sub": "Request each group's visa inside its window: a visa not used within 30 days is lost.",
+    "window": "Visa window",
+    "departure": "Departure",
+    "return": "Return",
+    "today": "Today",
+    "cutoff": "Visa cut-off (9 March)",
+    "status": "Status",
+    "empty": "No Umrah or Hajj groups yet."
+  },
+  "agents": {
+    "title": "Sub-agents",
+    "sub": "Partner agencies that sell your trips, their commissions and statements.",
+    "limit": "{n} of {max} subcontracts allowed by ONPO",
+    "new": "Add a sub-agent",
+    "name": "Agency name",
+    "city": "City",
+    "phone": "Phone",
+    "commission": "Commission per pilgrim",
+    "save": "Save",
+    "delete": "Delete",
+    "pilgrims": "Pilgrims",
+    "owed": "Commission owed",
+    "unpaid": "Unpaid by their pilgrims",
+    "statement": "Statement",
+    "empty": "No sub-agents yet.",
+    "assign": "Sold by",
+    "direct": "Direct (agency)",
+    "statementTitle": "{name} statement",
+    "total": "Total",
+    "errors": {
+      "name": "The agency name is required.",
+      "commission": "The commission can't be negative.",
+      "limit": "Limit reached: ONPO allows at most 5 subcontracts.",
+      "saved": "The sub-agent couldn't be saved. Try again."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "sub": "Agency details shown on contracts and receipts.",
+    "name": "Agency name",
+    "license": "Licence number",
+    "country": "Country",
+    "currency": "Currency",
+    "save": "Save",
+    "saved": "Saved",
+    "ownerOnly": "Only the agency owner can change these details.",
+    "account": "Your account",
+    "failed": "The details couldn't be saved."
+  },
+  "logistics": {
+    "title": "Rooms & buses",
+    "sub": "Rooming lists and bus seating for each group.",
+    "empty": "No upcoming groups."
+  },
+  "docs": {
+    "title": "Contracts",
+    "sub": "A contract for each pilgrim, in French and Arabic, filled in automatically.",
+    "empty": "No pilgrims in a group yet.",
+    "open": "Open contract"
+  },
+  "help": {
+    "title": "Help",
+    "sub": "Getting started, step by step.",
+    "steps": [
+      "Create a group for each departure, with its dates, flight and hotels.",
+      "Add pilgrims: identity, passport, documents received, room and first payment.",
+      "Watch the dashboard: it lists what blocks a departure (passport, vaccine, photo, hotel reference).",
+      "Request visas inside the window shown on the season calendar.",
+      "Before departure: rooming list, bus seating, Nusuk export and the WhatsApp message to families.",
+      "On the way back, check every pilgrim in under Returns."
+    ]
+  },
+  "support": {
+    "title": "WhatsApp support",
+    "sub": "A question or a problem? Write to us on WhatsApp; we answer in Arabic, French and English.",
+    "button": "Message support"
+  },
+  "confirm": {
+    "delete": "Delete for good? This can't be undone."
   }
 }

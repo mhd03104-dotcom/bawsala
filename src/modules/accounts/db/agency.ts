@@ -22,3 +22,10 @@ export async function firstAgencyOf(db: Db, userId: string): Promise<Agency | nu
   const a = data?.agencies as unknown as Agency | Agency[] | null | undefined;
   return (Array.isArray(a) ? a[0] : a) ?? null;
 }
+
+export async function updateAgency(db: Db, id: string, a: { name: string; license_no: string | null }) {
+  const { data, error } = await db.from("agencies").update(a).eq("id", id).select("id");
+  if (error) throw error;
+  // Row-level security silently updates nothing for non-owners.
+  return (data ?? []).length > 0;
+}

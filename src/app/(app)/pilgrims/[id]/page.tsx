@@ -39,7 +39,12 @@ export default async function PilgrimPage({ params }: { params: Promise<{ id: st
             </p>
           )}
         </div>
-        <div>
+        <div className="row">
+          {row.booking && (
+            <Link className="btn" href={`/pilgrims/${c.id}/contract`}>
+              {t("contract")}
+            </Link>
+          )}
           {!row.trip || row.past ? null : row.issues.length ? (
             row.issues.map((i) => (
               <span key={i} className={`b ${i === "balance" ? "warn" : "bad"}`}>

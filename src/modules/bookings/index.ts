@@ -3,12 +3,15 @@
  * Links a customer to a trip: room type, price, who sold it, return check-in.
  */
 import type { Db } from "@/shared/supabase/server";
-import { insert, type BookingRow } from "./db/bookings";
+import { emit } from "@/shared/events";
+import { insert, setReturned, type BookingRow } from "./db/bookings";
 
 export {
   confirmedForTrips as getConfirmedBookings,
   forCustomer as getCustomerBookings,
   forCustomers as getBookingsForCustomers,
+  setSubagent as setBookingSubagent,
+  forSubagents as getSubagentBookings,
   byId as getBooking,
   type BookingRow,
 } from "./db/bookings";
@@ -30,4 +33,10 @@ export async function bookCustomer(
     console.error("[bookings] insert failed", err);
     return { ok: false, error: "saved" };
   }
+}
+
+/** Return check-in: marks a pilgrim as back home (or undoes it). */
+export async function markReturned(db: Db, agencyId: string, bookingId: string, returned: boolean) {
+  await setReturned(db, bookingId, returned);
+  if (returned) await emit("booking.returned", { agencyId, bookingId });
 }

@@ -160,3 +160,23 @@ legend { font-size: 13px; color: var(--mute); padding: 0 6px; }
   .stack td.n { text-align: start; }
   .nav select { width: 52px; }
 }
+
+/* Printing: only the page content, on white */
+.print-only { display: none; }
+@media print {
+  .nav, .side, .scrim, .noprint { display: none !important; }
+  .print-only { display: block; }
+  body { background: #fff; color: #000; }
+  main.app { margin: 0; padding: 0; }
+  .card { border-color: #ccc; break-inside: avoid; }
+  a { color: inherit !important; text-decoration: none; }
+}
+.rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.room { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--panel); break-inside: avoid; }
+.room b { display: block; }
+.room ol { margin: 6px 0 0; padding-inline-start: 18px; }
+.bus { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-width: 520px; }
+.seat { border: 1px solid var(--line); border-radius: 8px; padding: 5px 7px; font-size: 12px; line-height: 1.25; min-height: 46px; background: var(--panel); }
+.seat:nth-child(4n+2) { margin-inline-end: 16px; }
+.seat.staff { background: var(--hl); color: var(--hlink); }
+.seat.empty { border-style: dashed; color: var(--mute); }

@@ -31,3 +31,16 @@ export async function byIds(db: Db, ids: string[]): Promise<Map<string, Trip>> {
   if (error) throw error;
   return new Map((data ?? []).map((r) => [r.id as string, { ...r, price: Number(r.price) } as Trip]));
 }
+
+/** Trips that have left, newest first, back to `since` (return check-in). */
+export async function listDeparted(db: Db, agencyId: string, today: string, since: string): Promise<Trip[]> {
+  const { data, error } = await db
+    .from("trips")
+    .select(COLS)
+    .eq("agency_id", agencyId)
+    .lte("departure_date", today)
+    .gte("return_date", since)
+    .order("departure_date", { ascending: false });
+  if (error) throw error;
+  return (data ?? []).map((r) => ({ ...r, price: Number(r.price) }) as Trip);
+}

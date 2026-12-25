@@ -11,3 +11,5 @@ export function missingReferences(d: { brn_makkah: string | null; brn_madinah: s
   return [!d?.brn_makkah && "makkah", !d?.brn_madinah && "madinah"].filter(Boolean) as ("makkah" | "madinah")[];
 }
 export { blockingIssues, type ReadinessIssue } from "./domain/readiness";
+export { buildRooms, roomStats, buildBuses, type Room, type RoomGuest, type Seat } from "./domain/rooming";
+export { departureMessage, waLink, nusukCsv } from "./domain/messages";

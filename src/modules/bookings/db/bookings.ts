@@ -57,3 +57,24 @@ export async function forCustomers(db: Db, customerIds: string[]): Promise<Booki
   if (error) throw error;
   return (data ?? []).map(num);
 }
+
+export async function setReturned(db: Db, id: string, returned: boolean) {
+  const { error } = await db.from("bookings").update({ returned_at: returned ? new Date().toISOString() : null }).eq("id", id);
+  if (error) throw error;
+}
+
+export async function setSubagent(db: Db, id: string, subagentId: string | null) {
+  const { error } = await db.from("bookings").update({ subagent_id: subagentId }).eq("id", id);
+  if (error) throw error;
+}
+
+export async function forSubagents(db: Db, agencyId: string): Promise<BookingRow[]> {
+  const { data, error } = await db
+    .from("bookings")
+    .select(COLS)
+    .eq("agency_id", agencyId)
+    .eq("status", "confirmed")
+    .not("subagent_id", "is", null);
+  if (error) throw error;
+  return (data ?? []).map(num);
+}

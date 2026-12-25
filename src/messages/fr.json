@@ -215,7 +215,8 @@
       "price": "Le prix ne peut pas être négatif.",
       "booked": "Ce pèlerin est déjà inscrit dans ce groupe.",
       "bookingSaved": "L'inscription n'a pas pu être enregistrée. Réessayez."
-    }
+    },
+    "contract": "Contrat"
   },
   "payments": {
     "title": "Paiements",
@@ -261,5 +262,186 @@
     "sign": "Cachet et signature de l'agence",
     "print": "Imprimer",
     "back": "Retour au dossier"
+  },
+  "group": {
+    "pilgrims": "Pèlerins du groupe",
+    "noPilgrims": "Aucun pèlerin dans ce groupe.",
+    "addPilgrim": "Ajouter un pèlerin",
+    "tools": "Outils du groupe",
+    "rooming": "Liste des chambres",
+    "bus": "Places du bus",
+    "export": "Export Nusuk (CSV)",
+    "returns": "Retour",
+    "whatsapp": "Message aux familles",
+    "copy": "Copier le message",
+    "copied": "Copié",
+    "sendAll": "Envoyer par WhatsApp",
+    "noPhone": "Pas de numéro",
+    "hotels": "Hôtels et références Nusuk",
+    "brnMakkah": "Référence hôtel La Mecque (BRN)",
+    "brnMadinah": "Référence hôtel Médine (BRN)",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "soldBy": "Vendu par",
+    "direct": "Direct",
+    "seats": "{a}/{b} places",
+    "readyCount": "{n} prêts",
+    "waHint": "Chaque bouton ouvre WhatsApp avec le message déjà écrit pour cette famille.",
+    "contract": "Contrat"
+  },
+  "rooming": {
+    "title": "Liste des chambres",
+    "sub": "Familles ensemble, hommes et femmes séparés, selon la chambre payée.",
+    "room": "Chambre {n}",
+    "kinds": {
+      "family": "Famille {f}",
+      "men": "Hommes",
+      "women": "Femmes"
+    },
+    "beds": "{a}/{b} lits",
+    "summary": "{rooms} chambres · {guests} pèlerins · {beds} lits",
+    "print": "Imprimer",
+    "empty": "Aucun pèlerin à loger.",
+    "sizes": {
+      "1": "Individuelle",
+      "2": "Double",
+      "3": "Triple",
+      "4": "Quadruple",
+      "5": "5 lits",
+      "6": "6 lits"
+    },
+    "hotel": "Hôtel"
+  },
+  "bus": {
+    "title": "Places du bus",
+    "sub": "Siège 1 pour le guide. Les familles sont assises ensemble.",
+    "bus": "Bus {n}",
+    "seatsPer": "Places par bus",
+    "apply": "Appliquer",
+    "print": "Imprimer",
+    "empty": "Aucun pèlerin à placer."
+  },
+  "contract": {
+    "title": "Contrat de voyage",
+    "titleAr": "عقد رحلة",
+    "print": "Imprimer",
+    "parties": "Entre l'agence et le voyageur",
+    "agency": "Agence",
+    "license": "Agrément n°",
+    "traveller": "Voyageur",
+    "passport": "Passeport",
+    "programme": "Programme",
+    "dates": "Dates",
+    "flight": "Vol",
+    "hotels": "Hébergement",
+    "room": "Chambre",
+    "included": "Inclus",
+    "includedText": "Visa, assurance, transport entre l'aéroport et les villes saintes, encadrement par un guide.",
+    "price": "Prix total",
+    "paid": "Déjà payé",
+    "balance": "Reste à payer",
+    "cancel": "Annulation",
+    "cancelText": "Les conditions de remboursement suivent la réglementation en vigueur ; tout changement du programme est communiqué par écrit au voyageur.",
+    "signAgency": "Cachet et signature de l'agence",
+    "signTraveller": "Signature du voyageur",
+    "noBooking": "Ce pèlerin n'est inscrit dans aucun groupe : ajoutez-le à un groupe pour générer son contrat.",
+    "back": "Retour au dossier",
+    "date": "Fait le"
+  },
+  "returns": {
+    "title": "Retours",
+    "sub": "Pointez chaque pèlerin au retour. Un dépassement de séjour non signalé peut coûter jusqu'à 100 000 SAR à l'agence.",
+    "none": "Aucun groupe parti pour l'instant.",
+    "back": "Rentré",
+    "notBack": "Pas encore rentré",
+    "mark": "Marquer rentré",
+    "undo": "Annuler",
+    "count": "{a} sur {b} rentrés",
+    "report": "Liste des non-rentrés",
+    "reportHint": "Copiez cette liste pour votre signalement.",
+    "allBack": "Tout le monde est rentré.",
+    "returnDate": "Retour prévu"
+  },
+  "calendar": {
+    "title": "Calendrier de saison",
+    "sub": "Demandez le visa de chaque groupe dans sa fenêtre : un visa non utilisé sous 30 jours est perdu.",
+    "window": "Fenêtre visa",
+    "departure": "Départ",
+    "return": "Retour",
+    "today": "Aujourd'hui",
+    "cutoff": "Date limite visa (9 mars)",
+    "status": "Statut",
+    "empty": "Aucun groupe Omra ou Hajj."
+  },
+  "agents": {
+    "title": "Sous-agents",
+    "sub": "Agences partenaires qui vendent vos voyages, leurs commissions et leurs relevés.",
+    "limit": "{n} sur {max} sous-traitances autorisées par l'ONPO",
+    "new": "Ajouter un sous-agent",
+    "name": "Nom de l'agence",
+    "city": "Ville",
+    "phone": "Téléphone",
+    "commission": "Commission par pèlerin",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "pilgrims": "Pèlerins",
+    "owed": "Commission due",
+    "unpaid": "Impayés de leurs pèlerins",
+    "statement": "Relevé",
+    "empty": "Aucun sous-agent pour l'instant.",
+    "assign": "Vendu par",
+    "direct": "Direct (agence)",
+    "statementTitle": "Relevé de {name}",
+    "total": "Total",
+    "errors": {
+      "name": "Le nom de l'agence est obligatoire.",
+      "commission": "La commission ne peut pas être négative.",
+      "limit": "Limite atteinte : l'ONPO autorise 5 sous-traitances au maximum.",
+      "saved": "Le sous-agent n'a pas pu être enregistré. Réessayez."
+    }
+  },
+  "settings": {
+    "title": "Paramètres",
+    "sub": "Informations de l'agence qui apparaissent sur les contrats et les reçus.",
+    "name": "Nom de l'agence",
+    "license": "Numéro d'agrément",
+    "country": "Pays",
+    "currency": "Monnaie",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "ownerOnly": "Seul le propriétaire de l'agence peut modifier ces informations.",
+    "account": "Votre compte",
+    "failed": "Les informations n'ont pas pu être enregistrées."
+  },
+  "logistics": {
+    "title": "Chambres & bus",
+    "sub": "Listes des chambres et places des bus de chaque groupe.",
+    "empty": "Aucun groupe à venir."
+  },
+  "docs": {
+    "title": "Contrats",
+    "sub": "Un contrat pour chaque pèlerin, en français et en arabe, rempli automatiquement.",
+    "empty": "Aucun pèlerin inscrit dans un groupe.",
+    "open": "Ouvrir le contrat"
+  },
+  "help": {
+    "title": "Aide",
+    "sub": "Les étapes pour bien démarrer.",
+    "steps": [
+      "Créez un groupe pour chaque départ, avec ses dates, son vol et ses hôtels.",
+      "Ajoutez les pèlerins : identité, passeport, documents reçus, chambre et premier versement.",
+      "Suivez le tableau de bord : il liste ce qui bloque un départ (passeport, vaccin, photo, référence d'hôtel).",
+      "Demandez les visas dans la fenêtre affichée par le calendrier de saison.",
+      "Avant le départ : liste des chambres, places du bus, export Nusuk et message WhatsApp aux familles.",
+      "Au retour, pointez chaque pèlerin dans Retours."
+    ]
+  },
+  "support": {
+    "title": "Support WhatsApp",
+    "sub": "Une question ou un problème ? Écrivez-nous sur WhatsApp, nous répondons en français et en arabe.",
+    "button": "Écrire au support"
+  },
+  "confirm": {
+    "delete": "Supprimer définitivement ? Cette action ne peut pas être annulée."
   }
 }

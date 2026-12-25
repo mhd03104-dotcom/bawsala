@@ -5,7 +5,9 @@ import { createClient } from "@/shared/supabase/server";
 import { supabaseEnv } from "@/shared/supabase/env";
 import { emit } from "@/shared/events";
 import { COUNTRIES, TIME_ZONES, type CountryCode } from "../domain/countries";
-import { requireUser } from "../index";
+import { revalidatePath } from "next/cache";
+import { requireAgency, requireUser } from "../index";
+import { updateAgency } from "../db/agency";
 
 export type FormState = { error?: string; info?: string } | undefined;
 
@@ -62,4 +64,19 @@ export async function createAgency(_: FormState, f: FormData): Promise<FormState
   await db.from("agencies").update({ time_zone: TIME_ZONES[country] }).eq("id", data);
   await emit("agency.created", { agencyId: data as string, userId: user.id });
   redirect("/dashboard");
+}
+
+export async function saveAgency(_: FormState, f: FormData): Promise<FormState> {
+  const { db, agency } = await requireAgency();
+  const name = read(f, "name");
+  if (name.length < 2) return { error: "failed" };
+  try {
+    const ok = await updateAgency(db, agency.id, { name, license_no: read(f, "license") || null });
+    if (!ok) return { error: "ownerOnly" };
+  } catch (err) {
+    console.error("[accounts] update agency failed", err);
+    return { error: "failed" };
+  }
+  revalidatePath("/", "layout");
+  return { info: "saved" };
 }
