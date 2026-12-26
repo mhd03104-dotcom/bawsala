@@ -27,9 +27,9 @@ export async function recordPayment(
   if (!Number.isFinite(p.amount) || p.amount <= 0) return { ok: false, error: "amount" };
   if (!(METHODS as readonly string[]).includes(p.method)) return { ok: false, error: "method" };
   try {
-    const booking = await getBooking(db, p.booking_id);
+    const [booking, paidMap] = await Promise.all([getBooking(db, p.booking_id), paidByBooking(db, [p.booking_id])]);
     if (!booking) return { ok: false, error: "saved" };
-    const paid = (await paidByBooking(db, [booking.id])).get(booking.id) ?? 0;
+    const paid = paidMap.get(booking.id) ?? 0;
     if (p.amount > booking.price - paid + 0.001) return { ok: false, error: "tooMuch" };
     const payment = await insert(db, agencyId, p);
     await emit("payment.recorded", { agencyId, bookingId: p.booking_id, amount: p.amount });

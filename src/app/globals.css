@@ -178,3 +178,15 @@ legend { font-size: 13px; color: var(--mute); padding: 0 6px; }
 .seat:nth-child(4n+2) { margin-inline-end: 16px; }
 .seat.staff { background: var(--hl); color: var(--hlink); }
 .seat.empty { border-style: dashed; color: var(--mute); }
+
+/* Instant feedback: a button that is saving shows a spinner. */
+.btn:disabled { position: relative; color: transparent !important; }
+.btn:disabled::after { content: ""; position: absolute; inset: 0; margin: auto; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid #ffffff66; border-top-color: #fff; animation: spin .7s linear infinite; }
+.btn:not(.pri):disabled::after { border-color: var(--line); border-top-color: var(--ink); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .btn:disabled::after { animation-duration: 2s; } }
+
+/* Page skeleton while the next screen loads */
+.sk { background: linear-gradient(90deg, var(--line) 25%, var(--bg) 50%, var(--line) 75%); background-size: 200% 100%; animation: sk 1.2s ease-in-out infinite; border-radius: 10px; }
+@keyframes sk { to { background-position: -200% 0; } }

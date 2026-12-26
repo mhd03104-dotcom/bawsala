@@ -16,11 +16,11 @@ export type Session = { db: Db; user: { id: string; email: string } };
 /** Signed-in user, or a redirect to /login. Cached for one request. */
 export const requireUser = cache(async (): Promise<Session> => {
   const db = await createClient();
-  const {
-    data: { user },
-  } = await db.auth.getUser();
-  if (!user) redirect("/login");
-  return { db, user: { id: user.id, email: user.email ?? "" } };
+  // Verified locally from the signed login token: no network call per request.
+  const { data } = await db.auth.getClaims();
+  const claims = data?.claims;
+  if (!claims?.sub) redirect("/login");
+  return { db, user: { id: claims.sub, email: typeof claims.email === "string" ? claims.email : "" } };
 });
 
 /** Signed-in user and their agency, or a redirect to onboarding. */
