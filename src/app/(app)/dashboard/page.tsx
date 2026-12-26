@@ -62,10 +62,12 @@ export default async function Dashboard() {
       <div className="g3">
         <section className="card kpi">
           <span>{t("ready")}</span>
-          <b className="big">{pct}%</b>
-          <span className={`b ${o.notReady ? "bad" : "ok"}`}>
-            {o.readyCount} / {o.travellers}
-          </span>
+          <b className="big">{o.travellers ? `${pct}%` : "—"}</b>
+          {o.travellers > 0 && (
+            <span className={`b ${o.notReady ? "bad" : "ok"}`}>
+              {o.readyCount} / {o.travellers}
+            </span>
+          )}
         </section>
         <section className="card kpi gold">
           <span>{t("balances")}</span>
