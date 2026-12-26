@@ -3,17 +3,19 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
-import { createGroup } from "./actions";
+import { createGroup, updateGroup } from "./actions";
+import type { Trip } from "@/modules/trips";
 
-export function NewGroupForm({ currency }: { currency: string }) {
+export function NewGroupForm({ currency, trip }: { currency: string; trip?: Trip }) {
   const t = useTranslations("groups");
-  const [state, action, pending] = useActionState(createGroup, undefined);
-  const [kind, setKind] = useState("umrah");
-  const [dep, setDep] = useState("");
-  const holy = kind === "umrah" || kind === "hajj";
+  const [state, action, pending] = useActionState(trip ? updateGroup : createGroup, undefined);
+  const [kind, setKind] = useState<string>(trip?.kind ?? "umrah");
+  const [dep, setDep] = useState(trip?.departure_date ?? "");
+  const holy = !trip && (kind === "umrah" || kind === "hajj");
 
   return (
     <form className="card f" action={action} noValidate={false}>
+      {trip && <input type="hidden" name="id" value={trip.id} />}
       {state?.error && (
         <p className="err full" role="alert">
           {t(`errors.${state.error}`)}
@@ -21,7 +23,7 @@ export function NewGroupForm({ currency }: { currency: string }) {
       )}
       <label className="full">
         {t("name")}
-        <input name="name" required minLength={2} placeholder={t("namePh")} autoFocus />
+        <input name="name" required minLength={2} placeholder={t("namePh")} autoFocus defaultValue={trip?.name} />
       </label>
       <label>
         {t("kind")}
@@ -39,19 +41,19 @@ export function NewGroupForm({ currency }: { currency: string }) {
       </label>
       <label>
         {t("return")}
-        <input type="date" name="return_date" required min={dep || undefined} />
+        <input type="date" name="return_date" required min={dep || undefined} defaultValue={trip?.return_date} />
       </label>
       <label>
         {t("capacity")}
-        <input type="number" name="capacity" required min={1} max={500} defaultValue={45} inputMode="numeric" />
+        <input type="number" name="capacity" required min={1} max={500} defaultValue={trip?.capacity ?? 45} inputMode="numeric" />
       </label>
       <label>
         {t("price")} ({currency})
-        <input type="number" name="price" min={0} step="1000" inputMode="numeric" />
+        <input type="number" name="price" min={0} step="1" inputMode="numeric" defaultValue={trip?.price} />
       </label>
       <label>
         {t("flight")}
-        <input name="flight" placeholder={t("flightPh")} />
+        <input name="flight" placeholder={t("flightPh")} defaultValue={trip?.flight ?? ""} />
       </label>
       {holy && (
         <fieldset className="full f" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 14 }}>
@@ -72,9 +74,9 @@ export function NewGroupForm({ currency }: { currency: string }) {
       )}
       <div className="full row" style={{ justifyContent: "flex-start" }}>
         <button className="btn pri" type="submit" disabled={pending}>
-          {t("create")}
+          {trip ? t("saveChanges") : t("create")}
         </button>
-        <Link className="btn" href="/groups">
+        <Link className="btn" href={trip ? `/groups/${trip.id}` : "/groups"}>
           {t("cancel")}
         </Link>
       </div>

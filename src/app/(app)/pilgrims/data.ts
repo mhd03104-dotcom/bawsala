@@ -1,7 +1,7 @@
 import "server-only";
 import { requireAgency } from "@/modules/accounts";
 import { searchCustomers, getCustomer, type CustomerFile } from "@/modules/customers";
-import { getBookingsForCustomers, type BookingRow } from "@/modules/bookings";
+import { getAllCustomerBookings, getBookingsForCustomers, type BookingRow } from "@/modules/bookings";
 import { getTrips, listCurrentTrips, type Trip } from "@/modules/trips";
 import { paidByBooking, getPaymentsForBookings, type PaymentRow } from "@/modules/finance";
 import { blockingIssues, type ReadinessIssue } from "@/modules/umrah";
@@ -53,20 +53,21 @@ export async function getPilgrim(id: string) {
   const today = todayISO(agency.time_zone);
   const customer = await getCustomer(db, id);
   if (!customer) return null;
-  const bookings = await getBookingsForCustomers(db, [id]);
+  const all = await getAllCustomerBookings(db, id);
+  const bookings = all.filter((b) => b.status === "confirmed");
   const [trips, paid, payments, openTrips] = await Promise.all([
-    getTrips(db, bookings.map((b) => b.trip_id)),
-    paidByBooking(db, bookings.map((b) => b.id)),
-    getPaymentsForBookings(db, bookings.map((b) => b.id)),
+    getTrips(db, all.map((b) => b.trip_id)),
+    paidByBooking(db, all.map((b) => b.id)),
+    getPaymentsForBookings(db, all.map((b) => b.id)),
     listCurrentTrips(db, agency.id, today),
   ]);
   const row = rowFor(customer, bookings, trips, paid, today);
-  const bookedTripIds = new Set(bookings.map((b) => b.trip_id));
+  const bookedTripIds = new Set(all.map((b) => b.trip_id));
   return {
     agency,
     today,
     row,
-    bookings: bookings.map((b) => ({ booking: b, trip: trips.get(b.trip_id) ?? null, paid: paid.get(b.id) ?? 0 })),
+    bookings: all.map((b) => ({ booking: b, cancelled: b.status === "cancelled", trip: trips.get(b.trip_id) ?? null, paid: paid.get(b.id) ?? 0 })),
     payments: payments as PaymentRow[],
     availableTrips: openTrips.filter((t) => t.departure_date >= today && !bookedTripIds.has(t.id)),
   };

@@ -4,13 +4,15 @@
  */
 import type { Db } from "@/shared/supabase/server";
 import { emit } from "@/shared/events";
-import { insert, setReturned, type BookingRow } from "./db/bookings";
+import { insert, patch, setReturned, type BookingRow } from "./db/bookings";
 
 export {
   confirmedForTrips as getConfirmedBookings,
   forCustomer as getCustomerBookings,
   forCustomers as getBookingsForCustomers,
   setSubagent as setBookingSubagent,
+  allForCustomer as getAllCustomerBookings,
+  countForTrip as countTripBookings,
   forSubagents as getSubagentBookings,
   byId as getBooking,
   type BookingRow,
@@ -39,4 +41,21 @@ export async function bookCustomer(
 export async function markReturned(db: Db, agencyId: string, bookingId: string, returned: boolean) {
   await setReturned(db, bookingId, returned);
   if (returned) await emit("booking.returned", { agencyId, bookingId });
+}
+
+export async function changeBooking(db: Db, id: string, p: { room_size: number; price: number }): Promise<{ ok: true } | { ok: false; error: BookingError }> {
+  if (!(ROOM_SIZES as readonly number[]).includes(p.room_size)) return { ok: false, error: "room" };
+  if (!Number.isFinite(p.price) || p.price < 0) return { ok: false, error: "price" };
+  try {
+    await patch(db, id, p);
+    return { ok: true };
+  } catch (err) {
+    console.error("[bookings] change failed", err);
+    return { ok: false, error: "saved" };
+  }
+}
+
+/** Cancels a booking. Payments stay in the ledger; money given back is recorded as a refund. */
+export async function cancelBooking(db: Db, id: string, cancelled = true) {
+  await patch(db, id, { status: cancelled ? "cancelled" : "confirmed" });
 }

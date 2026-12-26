@@ -78,3 +78,25 @@ export async function forSubagents(db: Db, agencyId: string): Promise<BookingRow
   if (error) throw error;
   return (data ?? []).map(num);
 }
+
+/** Every booking of a customer, cancelled ones included (for the pilgrim file). */
+export async function allForCustomer(db: Db, customerId: string): Promise<(BookingRow & { status: string })[]> {
+  const { data, error } = await db
+    .from("bookings")
+    .select(COLS + ", status")
+    .eq("customer_id", customerId)
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return (data ?? []).map((b) => ({ ...num(b as unknown as Record<string, unknown>), status: (b as unknown as { status: string }).status }));
+}
+
+export async function countForTrip(db: Db, tripId: string): Promise<number> {
+  const { count, error } = await db.from("bookings").select("id", { count: "exact", head: true }).eq("trip_id", tripId);
+  if (error) throw error;
+  return count ?? 0;
+}
+
+export async function patch(db: Db, id: string, p: { room_size?: number; price?: number; status?: "confirmed" | "cancelled" }) {
+  const { error } = await db.from("bookings").update(p).eq("id", id);
+  if (error) throw error;
+}

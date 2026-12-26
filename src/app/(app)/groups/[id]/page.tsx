@@ -92,6 +92,7 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
         <h2>{t("tools")}</h2>
         <div className="row" style={{ justifyContent: "flex-start" }}>
           <Link className="btn pri" href={`/pilgrims/new?trip=${trip.id}`}><Icon name="plus" /> {t("addPilgrim")}</Link>
+          <Link className="btn" href={`/groups/${trip.id}/edit`}>{gr("edit")}</Link>
           <Link className="btn" href={`/groups/${trip.id}/rooming`}><Icon name="logistics" /> {t("rooming")}</Link>
           <Link className="btn" href={`/groups/${trip.id}/bus`}>{t("bus")}</Link>
           {g.holy && <a className="btn" href={`/groups/${trip.id}/export`} download>{t("export")}</a>}

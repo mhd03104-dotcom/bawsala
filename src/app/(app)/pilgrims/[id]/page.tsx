@@ -4,17 +4,20 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { intlTag, type Locale } from "@/shared/i18n/locales";
 import { formatDate, formatMoney } from "@/shared/utils/dates";
 import { getPilgrim } from "../data";
-import { toggleDocument } from "../actions";
-import { BookingForm, PaymentForm } from "./forms";
+import { toggleDocument, toggleCancel } from "../actions";
+import { BookingEditForm, BookingForm, PaymentForm, RefundForm } from "./forms";
+import { ConfirmButton } from "@/shared/ui/ConfirmButton";
 
-export default async function PilgrimPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function PilgrimPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ blocked?: string }> }) {
   const { id } = await params;
+  const { blocked } = await searchParams;
   const data = await getPilgrim(id);
   if (!data) notFound();
   const { agency, row, bookings, payments, availableTrips } = data;
   const c = row.customer;
   const t = await getTranslations("pilgrims");
   const p = await getTranslations("payments");
+  const r = await getTranslations("receipt");
   const tag = intlTag((await getLocale()) as Locale);
   const money = (n: number) => formatMoney(n, agency.currency, tag);
 
@@ -40,6 +43,9 @@ export default async function PilgrimPage({ params }: { params: Promise<{ id: st
           )}
         </div>
         <div className="row">
+          <Link className="btn" href={`/pilgrims/${c.id}/edit`}>
+            {t("edit")}
+          </Link>
           {row.booking && (
             <Link className="btn" href={`/pilgrims/${c.id}/contract`}>
               {t("contract")}
@@ -56,6 +62,12 @@ export default async function PilgrimPage({ params }: { params: Promise<{ id: st
           )}
         </div>
       </div>
+
+      {blocked && (
+        <p className="note" role="alert" style={{ marginBottom: 16 }}>
+          {t("deleteBlocked")}
+        </p>
+      )}
 
       <div className="g21">
         <section className="card">
@@ -106,8 +118,8 @@ export default async function PilgrimPage({ params }: { params: Promise<{ id: st
         </section>
       </div>
 
-      {bookings.map(({ booking, trip, paid }) => {
-        const balance = Math.max(0, booking.price - paid);
+      {bookings.map(({ booking, cancelled, trip, paid }) => {
+        const balance = cancelled ? 0 : Math.max(0, booking.price - paid);
         const mine = payments.filter((x) => x.booking_id === booking.id);
         return (
           <section className="card" key={booking.id}>
@@ -115,11 +127,15 @@ export default async function PilgrimPage({ params }: { params: Promise<{ id: st
               <h2 style={{ margin: 0 }}>
                 {trip ? <Link href={`/groups/${trip.id}`}>{trip.name}</Link> : t("booking")}
               </h2>
-              <span className="muted">
-                {trip && `${formatDate(trip.departure_date, tag)} · `}
-                {t(`rooms.${booking.room_size}`)}
+              <span className="row">
+                {cancelled && <span className="b bad">{t("cancelled")}</span>}
+                <span className="muted">
+                  {trip && `${formatDate(trip.departure_date, tag)} · `}
+                  {t(`rooms.${booking.room_size}`)}
+                </span>
               </span>
             </div>
+            {cancelled && <p className="note" style={{ marginTop: 10 }}>{t("cancelledNote", { paid: money(paid) })}</p>}
             <div className="g3" style={{ margin: "14px 0" }}>
               <div className="kpi">
                 <span>{t("price")}</span>
@@ -135,6 +151,31 @@ export default async function PilgrimPage({ params }: { params: Promise<{ id: st
               </div>
             </div>
             {balance > 0 && <PaymentForm bookingId={booking.id} balance={balance} currency={agency.currency} />}
+            {!cancelled && (
+              <details style={{ marginTop: 14 }}>
+                <summary className="btn" style={{ display: "inline-flex" }}>{t("changeBooking")}</summary>
+                <div style={{ marginTop: 10 }}>
+                  <BookingEditForm bookingId={booking.id} roomSize={booking.room_size} price={booking.price} currency={agency.currency} />
+                </div>
+              </details>
+            )}
+            {paid > 0 && (
+              <details style={{ marginTop: 10 }}>
+                <summary className="btn" style={{ display: "inline-flex" }}>{t("refund")}</summary>
+                <div style={{ marginTop: 10 }}>
+                  <RefundForm bookingId={booking.id} max={paid} currency={agency.currency} />
+                </div>
+              </details>
+            )}
+            <form action={toggleCancel} style={{ marginTop: 10 }}>
+              <input type="hidden" name="booking_id" value={booking.id} />
+              <input type="hidden" name="cancel" value={String(!cancelled)} />
+              {cancelled ? (
+                <button className="btn" type="submit">{t("restoreBooking")}</button>
+              ) : (
+                <ConfirmButton label={t("cancelBooking")} question={`${t("cancelBooking")} · ${trip?.name ?? ""}?`} />
+              )}
+            </form>
             <h2 style={{ marginTop: 18 }}>{p("history")}</h2>
             {mine.length === 0 ? (
               <p className="muted">{p("none")}</p>
@@ -152,10 +193,11 @@ export default async function PilgrimPage({ params }: { params: Promise<{ id: st
                     <tr key={x.id}>
                       <td>
                         <Link href={`/receipt/${x.id}`}>№ {x.receipt_no}</Link>
+                        {x.amount < 0 && <span className="b warn" style={{ marginInlineStart: 6 }}>{r("refundTitle")}</span>}
                         <div className="muted">{formatDate(x.paid_at, tag)}</div>
                       </td>
                       <td>{p(`methods.${x.method}`)}</td>
-                      <td className="n">{money(x.amount)}</td>
+                      <td className="n" style={x.amount < 0 ? { color: "var(--bad)" } : undefined}>{money(x.amount)}</td>
                     </tr>
                   ))}
                 </tbody>

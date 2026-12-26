@@ -3,9 +3,9 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireAgency } from "@/modules/accounts";
-import { createCustomer, parseCustomerForm, setDocumentFlag, DOCUMENT_FLAGS, type DocumentFlag } from "@/modules/customers";
-import { bookCustomer } from "@/modules/bookings";
-import { recordPayment } from "@/modules/finance";
+import { createCustomer, deleteCustomer, parseCustomerForm, setDocumentFlag, updateCustomer, DOCUMENT_FLAGS, type DocumentFlag } from "@/modules/customers";
+import { bookCustomer, cancelBooking, changeBooking } from "@/modules/bookings";
+import { recordPayment, recordRefund } from "@/modules/finance";
 
 export type ActionState = { error?: string } | undefined;
 const num = (f: FormData, k: string) => Number(String(f.get(k) ?? "").replace(/[\s,]/g, ""));
@@ -67,6 +67,49 @@ export async function addBooking(_: ActionState, f: FormData): Promise<ActionSta
 export async function addPayment(_: ActionState, f: FormData): Promise<ActionState> {
   const { db, agency } = await requireAgency();
   const res = await recordPayment(db, agency.id, {
+    booking_id: String(f.get("booking_id") ?? ""),
+    amount: num(f, "amount"),
+    method: String(f.get("method") ?? ""),
+  });
+  if (!res.ok) return { error: `payments.errors.${res.error}` };
+  revalidatePath("/", "layout");
+  redirect(`/receipt/${res.payment.id}`);
+}
+
+export async function updatePilgrim(_: ActionState, f: FormData): Promise<ActionState> {
+  const { db } = await requireAgency();
+  const id = String(f.get("id") ?? "");
+  const res = await updateCustomer(db, id, parseCustomerForm(f));
+  if (!res.ok) return { error: `pilgrims.errors.${res.error}` };
+  revalidatePath("/", "layout");
+  redirect(`/pilgrims/${id}`);
+}
+
+export async function removePilgrim(f: FormData) {
+  const { db } = await requireAgency();
+  const id = String(f.get("id") ?? "");
+  const res = await deleteCustomer(db, id);
+  revalidatePath("/", "layout");
+  redirect(res.ok ? "/pilgrims" : `/pilgrims/${id}?blocked=1`);
+}
+
+export async function editBooking(_: ActionState, f: FormData): Promise<ActionState> {
+  const { db } = await requireAgency();
+  const res = await changeBooking(db, String(f.get("booking_id") ?? ""), { room_size: num(f, "room_size"), price: num(f, "price") });
+  if (!res.ok) return { error: res.error === "saved" ? "pilgrims.errors.bookingSaved" : `pilgrims.errors.${res.error}` };
+  revalidatePath("/", "layout");
+  return undefined;
+}
+
+export async function toggleCancel(f: FormData) {
+  const { db } = await requireAgency();
+  await cancelBooking(db, String(f.get("booking_id") ?? ""), f.get("cancel") === "true");
+  revalidatePath("/", "layout");
+}
+
+export async function addRefund(_: ActionState, f: FormData): Promise<ActionState> {
+  const { db, agency } = await requireAgency();
+  const res = await recordRefund(db, agency.id, {
     booking_id: String(f.get("booking_id") ?? ""),
     amount: num(f, "amount"),
     method: String(f.get("method") ?? ""),

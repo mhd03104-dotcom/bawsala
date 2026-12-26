@@ -132,7 +132,12 @@
       "capacity": "Le nombre de places doit être entre 1 et 500.",
       "price": "Le prix ne peut pas être négatif.",
       "saved": "Le groupe n'a pas pu être enregistré. Réessayez."
-    }
+    },
+    "edit": "Modifier le groupe",
+    "editTitle": "Modifier le groupe",
+    "saveChanges": "Enregistrer les modifications",
+    "delete": "Supprimer le groupe",
+    "deleteBlocked": "Ce groupe a des réservations : il ne peut pas être supprimé."
   },
   "visa": {
     "future": "Ouvre dans {n, plural, one {# jour} other {# jours}}",
@@ -216,7 +221,22 @@
       "booked": "Ce pèlerin est déjà inscrit dans ce groupe.",
       "bookingSaved": "L'inscription n'a pas pu être enregistrée. Réessayez."
     },
-    "contract": "Contrat"
+    "contract": "Contrat",
+    "edit": "Modifier",
+    "editTitle": "Modifier le dossier",
+    "saveChanges": "Enregistrer les modifications",
+    "delete": "Supprimer le dossier",
+    "deleteBlocked": "Ce pèlerin a des réservations : annulez-les au lieu de supprimer le dossier.",
+    "cancelBooking": "Annuler la réservation",
+    "restoreBooking": "Rétablir la réservation",
+    "cancelled": "Annulée",
+    "changeBooking": "Modifier chambre et prix",
+    "saveBooking": "Enregistrer",
+    "refund": "Rembourser",
+    "refundTitle": "Remboursement",
+    "refundHint": "Le remboursement est ajouté au registre comme une écriture négative ; les paiements ne sont jamais modifiés ni supprimés.",
+    "refundSave": "Enregistrer le remboursement",
+    "cancelledNote": "Réservation annulée. Payé net : {paid}."
   },
   "payments": {
     "title": "Paiements",
@@ -243,7 +263,8 @@
       "amount": "Entrez un montant supérieur à zéro.",
       "tooMuch": "Le montant dépasse le solde restant.",
       "method": "Choisissez un mode de paiement.",
-      "saved": "Le paiement n'a pas pu être enregistré. Réessayez."
+      "saved": "Le paiement n'a pas pu être enregistré. Réessayez.",
+      "notEnabled": "Les remboursements ne sont pas encore activés sur la base de données (fichier 0004)."
     }
   },
   "receipt": {
@@ -261,7 +282,8 @@
     "license": "Agrément n°",
     "sign": "Cachet et signature de l'agence",
     "print": "Imprimer",
-    "back": "Retour au dossier"
+    "back": "Retour au dossier",
+    "refundTitle": "Note de remboursement"
   },
   "group": {
     "pilgrims": "Pèlerins du groupe",

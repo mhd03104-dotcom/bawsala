@@ -44,3 +44,13 @@ export async function listDeparted(db: Db, agencyId: string, today: string, sinc
   if (error) throw error;
   return (data ?? []).map((r) => ({ ...r, price: Number(r.price) }) as Trip);
 }
+
+export async function update(db: Db, id: string, t: NewTrip) {
+  const { error } = await db.from("trips").update(t).eq("id", id);
+  if (error) throw error;
+}
+
+export async function remove(db: Db, id: string) {
+  const { error } = await db.from("trips").delete().eq("id", id);
+  if (error) throw error;
+}

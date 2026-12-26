@@ -44,3 +44,13 @@ export async function setFlag(db: Db, id: string, flag: DocumentFlag, value: boo
   const { error } = await db.from("customers").update({ [flag]: value }).eq("id", id);
   if (error) throw error;
 }
+
+export async function update(db: Db, id: string, c: NewCustomer) {
+  const { error } = await db.from("customers").update(c).eq("id", id);
+  if (error) throw error;
+}
+
+export async function remove(db: Db, id: string) {
+  const { error } = await db.from("customers").delete().eq("id", id);
+  if (error) throw error;
+}

@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
-import { addBooking, addPayment } from "../actions";
+import { addBooking, addPayment, addRefund, editBooking } from "../actions";
 
 export function PaymentForm({ bookingId, balance, currency }: { bookingId: string; balance: number; currency: string }) {
   const tr = useTranslations();
@@ -96,6 +96,62 @@ export function BookingForm({
         <button className="btn pri" type="submit" disabled={pending} style={{ minHeight: 42 }}>
           {t("bookBtn")}
         </button>
+      </div>
+    </form>
+  );
+}
+
+export function BookingEditForm({ bookingId, roomSize, price, currency }: { bookingId: string; roomSize: number; price: number; currency: string }) {
+  const tr = useTranslations();
+  const t = useTranslations("pilgrims");
+  const [state, action, pending] = useActionState(editBooking, undefined);
+  return (
+    <form className="f" action={action}>
+      <input type="hidden" name="booking_id" value={bookingId} />
+      {state?.error && <p className="err full" role="alert">{tr(state.error)}</p>}
+      <label>
+        {t("room")}
+        <select className="in" name="room_size" defaultValue={String(roomSize)}>
+          {[4, 3, 2, 1].map((n) => (
+            <option key={n} value={n}>{t(`rooms.${n}`)}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        {t("price")} ({currency})
+        <input type="number" name="price" min={0} step="1" defaultValue={price} inputMode="numeric" />
+      </label>
+      <div style={{ alignSelf: "end" }}>
+        <button className="btn" type="submit" disabled={pending} style={{ minHeight: 42 }}>{t("saveBooking")}</button>
+      </div>
+    </form>
+  );
+}
+
+export function RefundForm({ bookingId, max, currency }: { bookingId: string; max: number; currency: string }) {
+  const tr = useTranslations();
+  const t = useTranslations("pilgrims");
+  const p = useTranslations("payments");
+  const [state, action, pending] = useActionState(addRefund, undefined);
+  return (
+    <form className="f" action={action}>
+      <input type="hidden" name="booking_id" value={bookingId} />
+      {state?.error && <p className="err full" role="alert">{tr(state.error)}</p>}
+      <p className="muted full" style={{ margin: 0 }}>{t("refundHint")}</p>
+      <label>
+        {p("amount")} ({currency})
+        <input type="number" name="amount" min={1} max={max} step="1" required inputMode="numeric" />
+      </label>
+      <label>
+        {p("method")}
+        <select className="in" name="method" defaultValue="cash">
+          {(["cash", "ccp", "transfer", "card", "other"] as const).map((m) => (
+            <option key={m} value={m}>{p(`methods.${m}`)}</option>
+          ))}
+        </select>
+      </label>
+      <div style={{ alignSelf: "end" }}>
+        <button className="btn" type="submit" disabled={pending} style={{ minHeight: 42 }}>{t("refundSave")}</button>
       </div>
     </form>
   );

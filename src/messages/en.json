@@ -132,7 +132,12 @@
       "capacity": "Seats must be between 1 and 500.",
       "price": "The price can't be negative.",
       "saved": "The group couldn't be saved. Try again."
-    }
+    },
+    "edit": "Edit group",
+    "editTitle": "Edit group",
+    "saveChanges": "Save changes",
+    "delete": "Delete group",
+    "deleteBlocked": "This group has bookings, so it can't be deleted."
   },
   "visa": {
     "future": "Opens in {n, plural, one {# day} other {# days}}",
@@ -216,7 +221,22 @@
       "booked": "This pilgrim is already in that group.",
       "bookingSaved": "The booking couldn't be saved. Try again."
     },
-    "contract": "Contract"
+    "contract": "Contract",
+    "edit": "Edit",
+    "editTitle": "Edit file",
+    "saveChanges": "Save changes",
+    "delete": "Delete file",
+    "deleteBlocked": "This pilgrim has bookings: cancel them instead of deleting the file.",
+    "cancelBooking": "Cancel booking",
+    "restoreBooking": "Restore booking",
+    "cancelled": "Cancelled",
+    "changeBooking": "Change room and price",
+    "saveBooking": "Save",
+    "refund": "Refund",
+    "refundTitle": "Refund",
+    "refundHint": "A refund is added to the ledger as a negative entry; payments are never edited or deleted.",
+    "refundSave": "Record refund",
+    "cancelledNote": "Booking cancelled. Net paid: {paid}."
   },
   "payments": {
     "title": "Payments",
@@ -243,7 +263,8 @@
       "amount": "Enter an amount above zero.",
       "tooMuch": "That's more than the balance left.",
       "method": "Choose a payment method.",
-      "saved": "The payment couldn't be recorded. Try again."
+      "saved": "The payment couldn't be recorded. Try again.",
+      "notEnabled": "Refunds aren't switched on in the database yet (file 0004)."
     }
   },
   "receipt": {
@@ -261,7 +282,8 @@
     "license": "Licence no.",
     "sign": "Agency stamp and signature",
     "print": "Print",
-    "back": "Back to the file"
+    "back": "Back to the file",
+    "refundTitle": "Refund note"
   },
   "group": {
     "pilgrims": "Pilgrims in this group",

@@ -33,6 +33,9 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
   const arP = await getTranslations({ locale: "ar", namespace: "payments" });
   const money = (n: number) => formatMoney(n, agency.currency, tag);
   const total = paid.get(booking.id) ?? 0;
+  const refund = payment.amount < 0;
+  const title = refund ? t("refundTitle") : t("title");
+  const titleAr = refund ? ar("refundTitle") : ar("title");
 
   const rows: [string, string, React.ReactNode][] = [
     [t("from"), ar("from"), customer ? `${customer.last_name} ${customer.first_name}` : "—"],
@@ -81,8 +84,8 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
           </div>
           <div style={{ textAlign: "end" }}>
             <b>
-              {t("title")}
-              {locale === "ar" ? "" : ` · ${ar("title")}`}
+              {title}
+              {locale === "ar" ? "" : ` · ${titleAr}`}
             </b>
             <div style={{ fontSize: 22, fontWeight: 700 }}>№ {payment.receipt_no}</div>
             <div style={{ color: "#5A6380", fontSize: 13 }}>{formatDate(payment.paid_at, tag)}</div>
