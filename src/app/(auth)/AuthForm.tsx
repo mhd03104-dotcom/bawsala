@@ -20,7 +20,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       </div>
       <form className="card stack" action={action}>
         <div className="brand">
-          <Logo ring="#0D1C42" hole="#FFFFFF" />
+          <Logo ring="currentColor" hole="none" />
           <span className="brandname">Bawsala</span>
         </div>
         <p className="muted" style={{ textAlign: "center", margin: 0 }}>{brand("tagline")}</p>

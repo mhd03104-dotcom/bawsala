@@ -20,7 +20,7 @@ export function OnboardingForm({ countries, currencies }: { countries: Record<st
       </div>
       <form className="card stack" action={action}>
         <div className="brand">
-          <Logo ring="#0D1C42" hole="#FFFFFF" />
+          <Logo ring="currentColor" hole="none" />
           <span className="brandname">Bawsala</span>
         </div>
         <h1 style={{ fontSize: 24 }}>{t("title")}</h1>

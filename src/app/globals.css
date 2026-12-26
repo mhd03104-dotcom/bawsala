@@ -29,8 +29,7 @@ h1, h2, .brandname, .big { font-family: var(--brand-font); font-weight: 400; }
 :lang(ar) h1, :lang(ar) h2, :lang(ar) .big { font-family: var(--body-font); font-weight: 700; }
 h1 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.15; margin: 0; text-wrap: balance; }
 h2 { font-size: 18px; margin: 0 0 12px; line-height: 1.2; }
-a { color: var(--royal); }
-:root[data-theme="dark"] a { color: var(--cream); }
+a { color: light-dark(#22396F, #FCF1D0); }
 button, select, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
