@@ -5,6 +5,11 @@ export function todayISO(timeZone = "Africa/Algiers"): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date());
 }
 
+/** The calendar day of a moment, as seen in the agency's time zone. */
+export function dayIn(timestamp: string, timeZone: string): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date(timestamp));
+}
+
 export function addDays(iso: string, n: number): string {
   const d = new Date(iso + "T00:00:00Z");
   return new Date(d.getTime() + n * DAY).toISOString().slice(0, 10);

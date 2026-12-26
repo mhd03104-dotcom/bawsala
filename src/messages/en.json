@@ -254,7 +254,8 @@
       "payment": "The pilgrim is saved and in the group, but the payment wasn't recorded. Record it below.",
       "full": "The booking can't be restored: the group is full. Raise its number of seats first."
     },
-    "nationality": "Nationality"
+    "nationality": "Nationality",
+    "documentsTitle": "Documents"
   },
   "payments": {
     "title": "Payments",
@@ -520,6 +521,30 @@
     "errors": {
       "name": "Enter the employee's name.",
       "failed": "The invitation couldn't be created. Try again."
+    }
+  },
+  "files": {
+    "camera": "Take a photo",
+    "choose": "Choose a file",
+    "replace": "Replace",
+    "download": "Download",
+    "remove": "Remove",
+    "openName": "Open: {name}",
+    "added": "Added on {date}",
+    "none": {
+      "passport": "No scan yet. Photo or PDF.",
+      "photo": "No photo yet."
+    },
+    "removeConfirm": "Remove this file for good? ({name})",
+    "errors": {
+      "type": {
+        "passport": "This file can't be read. Use a JPG or PNG photo, or a PDF.",
+        "photo": "This file can't be read. Use a JPG or PNG photo."
+      },
+      "size": "This PDF is over 4 MB. Take a photo of the page instead, or save a lighter PDF.",
+      "saved": "The file wasn't saved. Check your connection and try again.",
+      "removed": "The file wasn't removed. Try again.",
+      "ownerOnly": "Only the agency owner can remove a file."
     }
   }
 }

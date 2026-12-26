@@ -3,10 +3,12 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireAgency } from "@/modules/accounts";
-import { createCustomer, deleteCustomer, parseCustomerForm, setDocumentFlag, updateCustomer, DOCUMENT_FLAGS, type DocumentFlag } from "@/modules/customers";
+import { createCustomer, deleteCustomer, getCustomer, parseCustomerForm, setDocumentFlag, updateCustomer, DOCUMENT_FLAGS, type DocumentFlag } from "@/modules/customers";
 import { bookCustomer, cancelBooking, changeBooking, getBooking, seatsTaken } from "@/modules/bookings";
 import { recordPayment, recordRefund } from "@/modules/finance";
+import { eraseStoredFiles, getPilgrimFiles, isFileKind, removePilgrimFile, savePilgrimFile } from "@/modules/documents";
 import { getTrips } from "@/modules/trips";
+import { isId } from "@/shared/utils/ids";
 import type { Db } from "@/shared/supabase/server";
 
 export type ActionState = { error?: string } | undefined;
@@ -107,7 +109,10 @@ export async function removePilgrim(f: FormData) {
   const { db, agency } = await requireAgency();
   const id = String(f.get("id") ?? "");
   if (agency.role !== "owner") redirect(`/pilgrims/${id}`);
+  const files = isId(id) ? await getPilgrimFiles(db, id) : [];
   const res = await deleteCustomer(db, id);
+  // The list of files goes with the pilgrim; the passport and photo themselves are erased here.
+  if (res.ok) await eraseStoredFiles(db, files.map((x) => x.path));
   revalidatePath("/", "layout");
   redirect(res.ok ? "/pilgrims" : `/pilgrims/${id}?blocked=1`);
 }
@@ -144,4 +149,29 @@ export async function addRefund(_: ActionState, f: FormData): Promise<ActionStat
   if (!res.ok) return { error: `payments.errors.${res.error}` };
   revalidatePath("/", "layout");
   redirect(`/receipt/${res.payment.id}`);
+}
+
+/** Passport or photo added or replaced from the pilgrim's file. Errors are keys of "files.errors". */
+export async function uploadFile(f: FormData): Promise<ActionState> {
+  const { db, user, agency } = await requireAgency();
+  const id = String(f.get("id") ?? "");
+  const kind = String(f.get("kind") ?? "");
+  const file = f.get("file");
+  if (!isId(id) || !isFileKind(kind) || !(file instanceof Blob) || !(await getCustomer(db, id))) return { error: "saved" };
+  const res = await savePilgrimFile(db, { agencyId: agency.id, userId: user.id }, id, kind, new Uint8Array(await file.arrayBuffer()));
+  if (!res.ok) return { error: res.error === "type" ? `type.${kind}` : res.error };
+  if (kind === "photo") await setDocumentFlag(db, id, "photo_ok", true);
+  revalidatePath("/", "layout");
+  return undefined;
+}
+
+export async function deleteFile(id: string, kind: string): Promise<ActionState> {
+  const { db, agency } = await requireAgency();
+  if (agency.role !== "owner") return { error: "ownerOnly" };
+  if (!isId(id) || !isFileKind(kind)) return { error: "removed" };
+  const res = await removePilgrimFile(db, id, kind);
+  if (!res.ok) return { error: res.error === "ownerOnly" ? "ownerOnly" : "removed" };
+  if (kind === "photo") await setDocumentFlag(db, id, "photo_ok", false);
+  revalidatePath("/", "layout");
+  return undefined;
 }

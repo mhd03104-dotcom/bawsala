@@ -2,12 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { intlTag, type Locale } from "@/shared/i18n/locales";
-import { formatDate, formatMoney } from "@/shared/utils/dates";
+import { dayIn, formatDate, formatMoney } from "@/shared/utils/dates";
 import { nationalityName } from "@/modules/customers";
+import type { FileKind } from "@/modules/documents";
 import { waNumber } from "@/modules/umrah";
 import { getPilgrim } from "../data";
 import { toggleDocument, toggleCancel } from "../actions";
 import { BookingEditForm, BookingForm, PaymentForm, RefundForm } from "./forms";
+import { FileSlot } from "./FileSlot";
 import { ConfirmButton } from "@/shared/ui/ConfirmButton";
 
 export default async function PilgrimPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ blocked?: string; warn?: string }> }) {
@@ -15,7 +17,7 @@ export default async function PilgrimPage({ params, searchParams }: { params: Pr
   const { blocked, warn } = await searchParams;
   const data = await getPilgrim(id);
   if (!data) notFound();
-  const { agency, row, bookings, payments, availableTrips, authors } = data;
+  const { agency, row, bookings, payments, availableTrips, authors, files } = data;
   const c = row.customer;
   const t = await getTranslations("pilgrims");
   const p = await getTranslations("payments");
@@ -31,10 +33,24 @@ export default async function PilgrimPage({ params, searchParams }: { params: Pr
 
   const wa = waNumber(c.phone, agency.country);
 
-  const docs = [
-    ["photo_ok", t("photo"), c.photo_ok],
-    ["vaccine_ok", t("vaccine"), c.vaccine_ok],
-  ] as const;
+  const slot = (kind: FileKind, label: string, children?: React.ReactNode) => {
+    const f = files.find((x) => x.kind === kind);
+    return (
+      <FileSlot customerId={c.id} kind={kind} label={label} canRemove={agency.role === "owner"}
+        file={f ? { mime: f.mime, version: f.path.slice(-12, -4), date: formatDate(dayIn(f.uploaded_at, agency.time_zone), tag) } : null}>
+        {children}
+      </FileSlot>
+    );
+  };
+  const docFlag = (flag: "photo_ok" | "vaccine_ok", on: boolean) => (
+    <form action={toggleDocument} className="row" style={{ justifyContent: "flex-start" }}>
+      <input type="hidden" name="id" value={c.id} />
+      <input type="hidden" name="flag" value={flag} />
+      <input type="hidden" name="value" value={String(!on)} />
+      <span className={`b ${on ? "ok" : "bad"}`}>{on ? t("received") : t("missing")}</span>
+      <button className="btn" type="submit">{on ? t("unmark") : t("mark")}</button>
+    </form>
+  );
 
   return (
     <>
@@ -89,7 +105,7 @@ export default async function PilgrimPage({ params, searchParams }: { params: Pr
       <div className="g21">
         <section className="card">
           <h2>{t("identity")}</h2>
-          <table className="stack">
+          <table>
             <tbody>
               {(
                 [
@@ -117,22 +133,15 @@ export default async function PilgrimPage({ params, searchParams }: { params: Pr
           </table>
         </section>
         <section className="card">
-          <h2>{t("documents")}</h2>
-          {docs.map(([flag, label, on]) => (
-            <form key={flag} action={toggleDocument} className="kd" style={{ alignItems: "center" }}>
-              <input type="hidden" name="id" value={c.id} />
-              <input type="hidden" name="flag" value={flag} />
-              <input type="hidden" name="value" value={String(!on)} />
-              <span>
-                {label}
-                <br />
-                <span className={`b ${on ? "ok" : "bad"}`}>{on ? t("received") : t("missing")}</span>
-              </span>
-              <button className="btn" type="submit">
-                {on ? t("unmark") : t("mark")}
-              </button>
-            </form>
-          ))}
+          <h2>{t("documentsTitle")}</h2>
+          {slot("passport", t("passport"))}
+          {slot("photo", t("photo"), docFlag("photo_ok", c.photo_ok))}
+          <div className="file">
+            <div className="file-b">
+              <b>{t("vaccine")}</b>
+              {docFlag("vaccine_ok", c.vaccine_ok)}
+            </div>
+          </div>
         </section>
       </div>
 

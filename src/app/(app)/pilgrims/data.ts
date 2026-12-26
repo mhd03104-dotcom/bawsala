@@ -2,6 +2,7 @@ import "server-only";
 import { getTeam, requireAgency } from "@/modules/accounts";
 import { searchCustomers, getCustomer, type CustomerFile } from "@/modules/customers";
 import { getAllCustomerBookings, getBookingsForCustomers, type BookingRow } from "@/modules/bookings";
+import { getPilgrimFiles } from "@/modules/documents";
 import { getTrips, listCurrentTrips, type Trip } from "@/modules/trips";
 import { paidByBooking, getPaymentsForBookings, type PaymentRow } from "@/modules/finance";
 import { blockingIssues, type ReadinessIssue } from "@/modules/umrah";
@@ -57,12 +58,13 @@ export async function getPilgrim(id: string) {
   if (!customer) return null;
   const all = await getAllCustomerBookings(db, id);
   const bookings = all.filter((b) => b.status === "confirmed");
-  const [trips, paid, payments, openTrips, team] = await Promise.all([
+  const [trips, paid, payments, openTrips, team, files] = await Promise.all([
     getTrips(db, all.map((b) => b.trip_id)),
     paidByBooking(db, all.map((b) => b.id)),
     getPaymentsForBookings(db, all.map((b) => b.id)),
     listCurrentTrips(db, agency.id, today),
     getTeam(db, agency.id),
+    getPilgrimFiles(db, id),
   ]);
   const row = rowFor(customer, bookings, trips, paid, today);
   const bookedTripIds = new Set(all.map((b) => b.trip_id));
@@ -70,6 +72,7 @@ export async function getPilgrim(id: string) {
     agency,
     today,
     row,
+    files,
     bookings: all.map((b) => ({ booking: b, cancelled: b.status === "cancelled", trip: trips.get(b.trip_id) ?? null, paid: paid.get(b.id) ?? 0 })),
     payments: payments as PaymentRow[],
     /** Who recorded each payment, once the agency has more than one person. */

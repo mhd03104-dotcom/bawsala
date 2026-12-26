@@ -13,7 +13,7 @@ export function StackLabels() {
           i += p.colSpan;
           p = p.previousElementSibling as HTMLTableCellElement | null;
         }
-        cell.dataset.l = cell.closest("table")?.rows[0]?.cells[i]?.textContent ?? "";
+        cell.dataset.l = cell.closest("table")?.tHead?.rows[0]?.cells[i]?.textContent ?? "";
       }
     };
     label();

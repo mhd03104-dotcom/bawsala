@@ -254,7 +254,8 @@
       "payment": "Le pèlerin est enregistré et inscrit au groupe, mais le versement n'a pas été enregistré. Saisissez-le ci-dessous.",
       "full": "Impossible de rétablir la réservation : le groupe est complet. Augmentez d'abord le nombre de places."
     },
-    "nationality": "Nationalité"
+    "nationality": "Nationalité",
+    "documentsTitle": "Documents"
   },
   "payments": {
     "title": "Paiements",
@@ -520,6 +521,30 @@
     "errors": {
       "name": "Saisissez le nom de l'employé.",
       "failed": "L'invitation n'a pas pu être créée. Réessayez."
+    }
+  },
+  "files": {
+    "camera": "Prendre une photo",
+    "choose": "Choisir un fichier",
+    "replace": "Remplacer",
+    "download": "Télécharger",
+    "remove": "Supprimer",
+    "openName": "Ouvrir : {name}",
+    "added": "Ajouté le {date}",
+    "none": {
+      "passport": "Pas encore de scan. Photo ou PDF.",
+      "photo": "Pas encore de photo."
+    },
+    "removeConfirm": "Supprimer définitivement ce fichier ? ({name})",
+    "errors": {
+      "type": {
+        "passport": "Ce fichier est illisible. Utilisez une photo JPG ou PNG, ou un PDF.",
+        "photo": "Ce fichier est illisible. Utilisez une photo JPG ou PNG."
+      },
+      "size": "Ce PDF dépasse 4 Mo. Prenez plutôt la page en photo, ou enregistrez un PDF plus léger.",
+      "saved": "Le fichier n'a pas été enregistré. Vérifiez votre connexion et réessayez.",
+      "removed": "Le fichier n'a pas été supprimé. Réessayez.",
+      "ownerOnly": "Seul le propriétaire de l'agence peut supprimer un fichier."
     }
   }
 }

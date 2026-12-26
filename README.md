@@ -38,7 +38,7 @@ Each table belongs to one module (listed at the top of the migration). Side effe
 
 1. Install Node.js 20 or newer.
 2. Create a free project at supabase.com.
-3. In Supabase, open **SQL Editor**, paste the whole of `supabase/migrations/0001_foundation.sql` and click **Run**.
+3. In Supabase, open **SQL Editor**, run every file of `supabase/migrations`, one at a time, in number order (paste the whole file, click **Run**).
 4. In Supabase, **Authentication → URL Configuration**: set Site URL to `http://localhost:3000` (later `https://bawsala.live`) and add `http://localhost:3000/auth/callback` to Redirect URLs.
 5. Copy `.env.example` to `.env.local` and paste your Project URL and anon/publishable key (Project Settings → API).
 6. Run:

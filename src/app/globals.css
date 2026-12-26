@@ -161,6 +161,8 @@ legend { font-size: 13px; color: var(--mute); padding: 0 6px; }
   .stack tr { display: grid; padding-block: 8px; border-bottom: 1px solid var(--line); }
   .stack td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 7.5em; text-align: start; }
   .stack td::before { content: attr(data-l); float: inline-start; width: 7em; margin-inline-start: -7.5em; color: var(--mute); font-size: 12px; }
+  .stack td[data-l=""] { padding-inline-start: 0; }
+  .stack td[data-l=""]::before { content: none; }
   .stack td:empty { display: none; }
   .stack td.n { text-align: start; }
   .nav select { width: 52px; flex: none; }
@@ -190,6 +192,17 @@ legend { font-size: 13px; color: var(--mute); padding: 0 6px; }
 .seat:nth-child(4n+2) { margin-inline-end: 16px; }
 .seat.staff { background: var(--hl); color: var(--hlink); }
 .seat.empty { border-style: dashed; color: var(--mute); }
+
+/* Pilgrim documents: preview + actions. The camera button only shows on touch devices. */
+.file { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+h2 + .file { border-top: 0; padding-top: 0; }
+.file-b { flex: 1; display: grid; gap: 6px; align-content: start; }
+.file-a { display: flex; flex-wrap: wrap; gap: 6px; }
+.thumb { width: 76px; height: 76px; flex: none; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); overflow: hidden; display: grid; place-items: center; font-weight: 700; text-decoration: none; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb.none { border-style: dashed; color: var(--mute); font-size: 22px; font-weight: 400; }
+.cam { display: none; }
+@media (pointer: coarse) { .cam { display: inline-flex; } .file .btn { min-height: 40px; } }
 
 /* Instant feedback: a button that is saving shows a spinner. */
 .btn:disabled { position: relative; color: transparent !important; }
