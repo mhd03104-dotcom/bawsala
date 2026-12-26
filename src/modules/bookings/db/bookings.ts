@@ -1,4 +1,5 @@
 import type { Db } from "@/shared/supabase/server";
+import { selectAll, selectIn } from "@/shared/supabase/batch";
 
 export type BookingRow = {
   id: string;
@@ -14,9 +15,36 @@ const num = (b: Record<string, unknown>) => ({ ...b, price: Number(b.price) }) a
 
 export async function confirmedForTrips(db: Db, tripIds: string[]): Promise<BookingRow[]> {
   if (!tripIds.length) return [];
-  const { data, error } = await db.from("bookings").select(COLS).in("trip_id", tripIds).eq("status", "confirmed");
+  const data = await selectIn(tripIds, (ids, from, to) =>
+    db.from("bookings").select(COLS).in("trip_id", ids).eq("status", "confirmed").order("id").range(from, to),
+  );
+  return data.map(num);
+}
+
+/** Every confirmed booking of the agency, all trips (balances page). */
+export async function allConfirmed(db: Db, agencyId: string): Promise<BookingRow[]> {
+  const data = await selectAll((from, to) =>
+    db.from("bookings").select(COLS).eq("agency_id", agencyId).eq("status", "confirmed").order("id").range(from, to),
+  );
+  return data.map(num);
+}
+
+/** Bookings by id, cancelled ones included (to name old payments). */
+export async function byIds(db: Db, ids: string[]): Promise<BookingRow[]> {
+  if (!ids.length) return [];
+  const data = await selectIn(ids, (c, from, to) => db.from("bookings").select(COLS).in("id", c).order("id").range(from, to));
+  return data.map(num);
+}
+
+/** Seats taken on a trip (cancelled bookings free their seat). */
+export async function seatsTaken(db: Db, tripId: string): Promise<number> {
+  const { count, error } = await db
+    .from("bookings")
+    .select("id", { count: "exact", head: true })
+    .eq("trip_id", tripId)
+    .eq("status", "confirmed");
   if (error) throw error;
-  return (data ?? []).map(num);
+  return count ?? 0;
 }
 
 export async function forCustomer(db: Db, customerId: string): Promise<BookingRow[]> {
@@ -48,14 +76,10 @@ export async function insert(
 
 export async function forCustomers(db: Db, customerIds: string[]): Promise<BookingRow[]> {
   if (!customerIds.length) return [];
-  const { data, error } = await db
-    .from("bookings")
-    .select(COLS)
-    .in("customer_id", customerIds)
-    .eq("status", "confirmed")
-    .order("created_at", { ascending: false });
-  if (error) throw error;
-  return (data ?? []).map(num);
+  const data = await selectIn(customerIds, (ids, from, to) =>
+    db.from("bookings").select(COLS).in("customer_id", ids).eq("status", "confirmed").order("id").range(from, to),
+  );
+  return data.map(num);
 }
 
 export async function setReturned(db: Db, id: string, returned: boolean) {
@@ -69,14 +93,17 @@ export async function setSubagent(db: Db, id: string, subagentId: string | null)
 }
 
 export async function forSubagents(db: Db, agencyId: string): Promise<BookingRow[]> {
-  const { data, error } = await db
-    .from("bookings")
-    .select(COLS)
-    .eq("agency_id", agencyId)
-    .eq("status", "confirmed")
-    .not("subagent_id", "is", null);
-  if (error) throw error;
-  return (data ?? []).map(num);
+  const data = await selectAll((from, to) =>
+    db
+      .from("bookings")
+      .select(COLS)
+      .eq("agency_id", agencyId)
+      .eq("status", "confirmed")
+      .not("subagent_id", "is", null)
+      .order("id")
+      .range(from, to),
+  );
+  return data.map(num);
 }
 
 /** Every booking of a customer, cancelled ones included (for the pilgrim file). */

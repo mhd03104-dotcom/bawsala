@@ -65,7 +65,7 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .side { position: fixed; top: var(--top); bottom: 0; inset-inline-start: 0; width: var(--sw); background: var(--side); color: #cfd5e8; padding: 14px 10px; display: flex; flex-direction: column; overflow-y: auto; z-index: 20; transition: transform .2s; }
 .side a, .side button.item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: 9px; color: inherit !important; text-decoration: none; background: none; border: 0; cursor: pointer; font-size: 15px; text-align: start; min-height: 42px; }
 .side a:hover, .side button.item:hover { background: #ffffff12; }
-.side .on { background: var(--hl) !important; color: var(--hlink) !important; font-weight: 600; }
+.side .on, .side button.item.on { background: var(--hl) !important; color: var(--hlink) !important; font-weight: 600; }
 .badge { margin-inline-start: auto; background: var(--bad); color: #fff; font-size: 11px; line-height: 1; min-width: 20px; height: 20px; border-radius: 10px; display: grid; place-items: center; padding: 0 6px; }
 .chev { margin-inline-start: auto; transition: transform .2s; }
 .open > .chev { transform: rotate(180deg); }
@@ -73,6 +73,8 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .sub a { font-size: 14px; min-height: 34px; padding: 5px 10px; color: #aeb6d0 !important; }
 .sep { height: 1px; background: #ffffff1f; margin: 12px 6px; }
 .util { margin-top: auto; }
+.side-foot { display: none; align-items: center; justify-content: space-between; padding: 6px 4px 2px; }
+.side-foot .logout { font-size: 15px; padding: 10px 6px; }
 .scrim { display: none; }
 
 /* Main */
@@ -104,6 +106,10 @@ main.app { margin-inline-start: var(--sw); padding: calc(var(--top) + 24px) clam
 .kd:first-of-type { border-top: 0; }
 .kd b { font-family: var(--brand-font); font-weight: 400; font-size: 20px; color: light-dark(#22396F, #FCF1D0); white-space: nowrap; }
 :lang(ar) .kd b { font-family: var(--body-font); font-weight: 700; }
+/* Arrows point the reading way in Arabic; printed ratios stay left to right. */
+[dir="rtl"] .arr { display: inline-block; transform: scaleX(-1); }
+/* Season calendar rows */
+.tl { display: grid; grid-template-columns: minmax(140px, 220px) minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
 .empty { color: var(--mute); padding: 20px; text-align: center; }
 
 /* Tables (stack into label/value pairs on phones) */
@@ -144,7 +150,8 @@ legend { font-size: 13px; color: var(--mute); padding: 0 6px; }
   main.app { margin-inline-start: 0; }
   .search { display: none; }
   .search.show { display: flex; position: fixed; top: calc(var(--top) + 8px); left: 10px; right: 10px; background: var(--mid); margin: 0; z-index: 31; }
-  .logout, .nav .ptxt { display: none; }
+  .nav .logout, .nav .ptxt { display: none; }
+  .side-foot { display: flex; }
   .brandname { font-size: 19px; }
 }
 @media (min-width: 901px) { .sbtn { display: none; } }
@@ -156,7 +163,12 @@ legend { font-size: 13px; color: var(--mute); padding: 0 6px; }
   .stack td::before { content: attr(data-l); float: inline-start; width: 7em; margin-inline-start: -7.5em; color: var(--mute); font-size: 12px; }
   .stack td:empty { display: none; }
   .stack td.n { text-align: start; }
-  .nav select { width: 52px; }
+  .nav select { width: 52px; flex: none; }
+  .nav .avatar, .nav .themebtn { display: none; }
+  .nav { gap: 6px; padding: 0 8px; }
+  .right { gap: 2px; }
+  .right .btn { min-width: 36px; min-height: 36px; }
+  .tl { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Printing: only the page content, on white */

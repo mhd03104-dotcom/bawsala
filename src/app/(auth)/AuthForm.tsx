@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
 import { useTranslations } from "next-intl";
+import { useFormAction } from "@/shared/ui/useFormAction";
 import { signIn, signUp, type FormState } from "@/modules/accounts/actions/auth";
 import { Logo } from "@/shared/ui/Icon";
 import { LangSelect } from "@/shared/ui/LangSelect";
@@ -10,7 +10,7 @@ import { LangSelect } from "@/shared/ui/LangSelect";
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const t = useTranslations("auth");
   const brand = useTranslations("brand");
-  const [state, action, pending] = useActionState<FormState, FormData>(mode === "login" ? signIn : signUp, undefined);
+  const [state, form, pending] = useFormAction<NonNullable<FormState>>(mode === "login" ? signIn : signUp);
   const login = mode === "login";
 
   return (
@@ -18,7 +18,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       <div className="auth-lang">
         <LangSelect />
       </div>
-      <form className="card stack" action={action}>
+      <form className="card stack" {...form}>
         <div className="brand">
           <Logo ring="currentColor" hole="none" />
           <span className="brandname">Bawsala</span>

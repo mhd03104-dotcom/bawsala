@@ -20,7 +20,7 @@ export default async function EditPilgrimPage({ params }: { params: Promise<{ id
     <>
       <div className="head">
         <div>
-          <Link className="btn" href={`/pilgrims/${id}`}>← {c.last_name} {c.first_name}</Link>
+          <Link className="btn" href={`/pilgrims/${id}`}><span className="arr">←</span> {c.last_name} {c.first_name}</Link>
           <h1 style={{ marginTop: 10 }}>{t("editTitle")}</h1>
         </div>
       </div>

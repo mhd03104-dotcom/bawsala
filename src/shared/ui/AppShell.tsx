@@ -84,7 +84,7 @@ export function AppShell({ children, initials, groups, badges, alerts, signOut }
             <span className="ptxt">{t("newPilgrim")}</span>
           </Link>
           <LangSelect />
-          <ThemeToggle />
+          <span className="themebtn"><ThemeToggle /></span>
           <Link className="ib" href="/dashboard" aria-label={t("notifications")}>
             <Icon name="bell" />
             {alerts > 0 && <span className="dot">{alerts}</span>}
@@ -137,6 +137,12 @@ export function AppShell({ children, initials, groups, badges, alerts, signOut }
               <span>{t(k)}</span>
             </Link>
           ))}
+          <div className="side-foot">
+            <form action={signOut}>
+              <button className="logout" type="submit">{t("logout")}</button>
+            </form>
+            <ThemeToggle />
+          </div>
         </div>
       </nav>
       <div className="scrim" onClick={() => setMenu(false)} />

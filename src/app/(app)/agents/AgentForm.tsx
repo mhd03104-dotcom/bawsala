@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useRef } from "react";
+import { useRef } from "react";
 import { useTranslations } from "next-intl";
+import { useFormAction } from "@/shared/ui/useFormAction";
 import { addAgent, editAgent } from "./actions";
 import type { Subagent } from "@/modules/subagents";
 
@@ -9,13 +10,13 @@ export function AgentForm({ agent, currency }: { agent?: Subagent; currency: str
   const t = useTranslations("agents");
   const tr = useTranslations();
   const ref = useRef<HTMLFormElement>(null);
-  const [state, action, pending] = useActionState(async (prev: Parameters<typeof addAgent>[0], f: FormData) => {
+  const [state, form, pending] = useFormAction(async (prev: Parameters<typeof addAgent>[0], f: FormData) => {
     const res = await (agent ? editAgent : addAgent)(prev, f);
     if (res?.ok && !agent) ref.current?.reset();
     return res;
-  }, undefined);
+  });
   return (
-    <form className="f" action={action} ref={ref}>
+    <form className="f" {...form} ref={ref}>
       {agent && <input type="hidden" name="id" value={agent.id} />}
       {state?.error && <p className="err full" role="alert">{tr(state.error)}</p>}
       <label>

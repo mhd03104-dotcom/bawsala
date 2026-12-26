@@ -65,7 +65,7 @@ export default async function Dashboard() {
           <b className="big">{o.travellers ? `${pct}%` : "—"}</b>
           {o.travellers > 0 && (
             <span className={`b ${o.notReady ? "bad" : "ok"}`}>
-              {o.readyCount} / {o.travellers}
+              <bdi dir="ltr">{o.readyCount} / {o.travellers}</bdi>
             </span>
           )}
         </section>

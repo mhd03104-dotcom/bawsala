@@ -2,16 +2,17 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { intlTag, type Locale } from "@/shared/i18n/locales";
 import { formatMoney } from "@/shared/utils/dates";
-import { listPilgrims } from "../pilgrims/data";
+import { getBalances } from "./data";
+
+const MAX_ROWS = 200;
 
 export default async function PaymentsPage() {
-  const { agency, rows } = await listPilgrims("");
+  const { agency, rows: booked } = await getBalances();
   const t = await getTranslations("payments");
   const pl = await getTranslations("pilgrims");
   const tag = intlTag((await getLocale()) as Locale);
   const money = (n: number) => formatMoney(n, agency.currency, tag);
-  const booked = rows.filter((r) => r.booking).sort((a, b) => b.balance - a.balance);
-  const total = booked.reduce((s, r) => s + r.booking!.price, 0);
+  const total = booked.reduce((s, r) => s + r.booking.price, 0);
   const got = booked.reduce((s, r) => s + r.paid, 0);
 
   return (
@@ -38,15 +39,15 @@ export default async function PaymentsPage() {
               </tr>
             </thead>
             <tbody>
-              {booked.map((r) => (
-                <tr key={r.customer.id}>
+              {booked.slice(0, MAX_ROWS).map((r) => (
+                <tr key={r.booking.id}>
                   <td>
                     <Link href={`/pilgrims/${r.customer.id}`}>
                       {r.customer.last_name} {r.customer.first_name}
                     </Link>
                   </td>
                   <td>{r.trip?.name}</td>
-                  <td className="n">{money(r.booking!.price)}</td>
+                  <td className="n">{money(r.booking.price)}</td>
                   <td className="n">{money(r.paid)}</td>
                   <td className="n">
                     {r.balance > 0 ? <b style={{ color: "var(--bad)" }}>{money(r.balance)}</b> : <span className="b ok">{t("full")}</span>}
@@ -63,6 +64,7 @@ export default async function PaymentsPage() {
             </tbody>
           </table>
         )}
+        {booked.length > MAX_ROWS && <p className="empty">{pl("more", { n: MAX_ROWS, total: booked.length })}</p>}
       </section>
     </>
   );

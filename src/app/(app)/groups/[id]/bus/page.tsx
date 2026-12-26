@@ -17,7 +17,7 @@ export default async function BusPage({ params, searchParams }: { params: Promis
     <>
       <div className="head">
         <div>
-          <Link className="btn noprint" href={`/groups/${g.trip.id}`}>← {g.trip.name}</Link>
+          <Link className="btn noprint" href={`/groups/${g.trip.id}`}><span className="arr">←</span> {g.trip.name}</Link>
           <h1 style={{ marginTop: 10 }}>{t("title")} · {g.trip.name}</h1>
           <p className="sub-t">{t("sub")}</p>
         </div>

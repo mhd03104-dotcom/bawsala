@@ -15,7 +15,7 @@ export default async function SupportPage() {
             <Icon name="support" /> {t("button")}
           </a>
         ) : (
-          <p className="muted" dir="ltr">NEXT_PUBLIC_SUPPORT_WHATSAPP</p>
+          <p className="empty">{t("soon")}</p>
         )}
       </section>
     </>

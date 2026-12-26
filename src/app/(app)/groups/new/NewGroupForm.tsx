@@ -1,20 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { useFormAction } from "@/shared/ui/useFormAction";
 import { createGroup, updateGroup } from "./actions";
 import type { Trip } from "@/modules/trips";
 
 export function NewGroupForm({ currency, trip }: { currency: string; trip?: Trip }) {
   const t = useTranslations("groups");
-  const [state, action, pending] = useActionState(trip ? updateGroup : createGroup, undefined);
+  const [state, form, pending] = useFormAction(trip ? updateGroup : createGroup);
   const [kind, setKind] = useState<string>(trip?.kind ?? "umrah");
   const [dep, setDep] = useState(trip?.departure_date ?? "");
   const holy = !trip && (kind === "umrah" || kind === "hajj");
 
   return (
-    <form className="card f" action={action} noValidate={false}>
+    <form className="card f" {...form} noValidate={false}>
       {trip && <input type="hidden" name="id" value={trip.id} />}
       {state?.error && (
         <p className="err full" role="alert">

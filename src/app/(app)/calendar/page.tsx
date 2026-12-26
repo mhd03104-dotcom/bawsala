@@ -32,13 +32,13 @@ export default async function CalendarPage() {
             {trips.map((x) => {
               const w = x.visa!;
               return (
-                <div key={x.id} style={{ display: "grid", gridTemplateColumns: "minmax(140px,220px) minmax(0,1fr)", gap: 12, alignItems: "center", padding: "12px 0", borderTop: "1px solid var(--line)" }}>
+                <div key={x.id} className="tl">
                   <div>
                     <Link href={`/groups/${x.id}`}><b>{x.name}</b></Link>
                     <br />
                     <VisaBadge visa={w} />
                   </div>
-                  <div style={{ position: "relative", height: 30, background: "var(--bg)", borderRadius: 8 }} title={`${t("window")}: ${formatDate(w.opens, tag)} → ${formatDate(w.closes, tag)}`}>
+                  <div style={{ position: "relative", height: 30, background: "var(--bg)", borderRadius: 8 }} title={`${t("window")}: ${formatDate(w.opens, tag)} – ${formatDate(w.closes, tag)}`}>
                     <span style={{ position: "absolute", top: 4, bottom: 4, insetInlineStart: `${pos(w.opens)}%`, width: `${Math.max(1, pos(w.closes) - pos(w.opens))}%`, background: "var(--hl)", border: "1px solid var(--royal)", borderRadius: 6 }} />
                     <span style={{ position: "absolute", top: 0, bottom: 0, width: 3, insetInlineStart: `${pos(x.departure_date)}%`, background: "var(--royal)", borderRadius: 2 }} />
                     <span style={{ position: "absolute", top: -6, bottom: -6, width: 2, insetInlineStart: `${pos(o.today)}%`, background: "var(--bad)" }} />
@@ -68,7 +68,7 @@ export default async function CalendarPage() {
                 {trips.map((x) => (
                   <tr key={x.id}>
                     <td><Link href={`/groups/${x.id}`}>{x.name}</Link><div className="muted">{formatDate(x.departure_date, tag)}</div></td>
-                    <td>{formatDate(x.visa!.opens, tag)} → {formatDate(x.visa!.closes, tag)}</td>
+                    <td>{formatDate(x.visa!.opens, tag)} <span className="arr">→</span> {formatDate(x.visa!.closes, tag)}</td>
                     <td>{formatDate(x.return_date, tag)}</td>
                     <td><VisaBadge visa={x.visa} /></td>
                   </tr>

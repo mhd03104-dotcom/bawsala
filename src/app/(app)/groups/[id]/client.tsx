@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { useFormAction } from "@/shared/ui/useFormAction";
 import { saveHotels } from "./actions";
 
 export function HotelsForm(props: {
@@ -15,9 +16,9 @@ export function HotelsForm(props: {
   const t = useTranslations("group");
   const g = useTranslations("groups");
   const tr = useTranslations();
-  const [state, action, pending] = useActionState(saveHotels, undefined);
+  const [state, form, pending] = useFormAction(saveHotels);
   return (
-    <form className="f" action={action}>
+    <form className="f" {...form}>
       <input type="hidden" name="trip_id" value={props.tripId} />
       {state?.error && <p className="err full" role="alert">{tr(state.error)}</p>}
       <label>
@@ -55,7 +56,7 @@ export function CopyBox({ text }: { text: string }) {
   const [done, setDone] = useState(false);
   return (
     <div>
-      <pre style={{ background: "var(--bg)", border: "1px solid var(--line)", borderRadius: 10, padding: 12, whiteSpace: "pre-wrap", fontFamily: "inherit", fontSize: 14, maxHeight: 260, overflow: "auto" }}>
+      <pre dir="auto" style={{ background: "var(--bg)", border: "1px solid var(--line)", borderRadius: 10, padding: 12, whiteSpace: "pre-wrap", unicodeBidi: "plaintext", textAlign: "start", fontFamily: "inherit", fontSize: 14, maxHeight: 260, overflow: "auto" }}>
         {text}
       </pre>
       <button

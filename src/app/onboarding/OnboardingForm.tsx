@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { useFormAction } from "@/shared/ui/useFormAction";
 import { createAgency, type FormState } from "@/modules/accounts/actions/auth";
 import { Logo } from "@/shared/ui/Icon";
 import { LangSelect } from "@/shared/ui/LangSelect";
@@ -9,7 +10,7 @@ import { LangSelect } from "@/shared/ui/LangSelect";
 export function OnboardingForm({ countries, currencies }: { countries: Record<string, string>; currencies: string[] }) {
   const t = useTranslations("onboarding");
   const c = useTranslations("countries");
-  const [state, action, pending] = useActionState<FormState, FormData>(createAgency, undefined);
+  const [state, form, pending] = useFormAction<NonNullable<FormState>>(createAgency);
   const [country, setCountry] = useState("DZ");
   const [currency, setCurrency] = useState(countries.DZ);
 
@@ -18,7 +19,7 @@ export function OnboardingForm({ countries, currencies }: { countries: Record<st
       <div className="auth-lang">
         <LangSelect />
       </div>
-      <form className="card stack" action={action}>
+      <form className="card stack" {...form}>
         <div className="brand">
           <Logo ring="currentColor" hole="none" />
           <span className="brandname">Bawsala</span>

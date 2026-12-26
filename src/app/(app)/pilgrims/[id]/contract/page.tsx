@@ -27,7 +27,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
       <>
         <div className="head">
           <div>
-            <Link className="btn" href={`/pilgrims/${c.id}`}>← {t("back")}</Link>
+            <Link className="btn" href={`/pilgrims/${c.id}`}><span className="arr">←</span> {t("back")}</Link>
             <h1 style={{ marginTop: 10 }}>{t("title")}</h1>
           </div>
         </div>
@@ -53,7 +53,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
       [L("traveller"), name],
       [L("passport"), c.passport_no ?? "—"],
       [L("programme"), trip.name],
-      [L("dates"), `${formatDate(trip.departure_date, tag)} → ${formatDate(trip.return_date, tag)}`],
+      [L("dates"), `${formatDate(trip.departure_date, tag)} – ${formatDate(trip.return_date, tag)}`],
       [L("flight"), trip.flight ?? "—"],
       [L("hotels"), hotels],
       [L("room"), P(`rooms.${booking.room_size}`)],
@@ -79,10 +79,10 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
         @media (max-width:700px){.contract .cols,.contract .signs{grid-template-columns:1fr}}
       `}</style>
       <div className="head noprint">
-        <Link className="btn" href={`/pilgrims/${c.id}`}>← {t("back")}</Link>
+        <Link className="btn" href={`/pilgrims/${c.id}`}><span className="arr">←</span> {t("back")}</Link>
         <PrintButton label={t("print")} />
       </div>
-      <article className="contract">
+      <article className="contract" dir="ltr">
         <div className="top">
           <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
             <Logo ring="#0D1C42" hole="#FFFFFF" />

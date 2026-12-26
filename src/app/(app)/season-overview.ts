@@ -1,9 +1,9 @@
 import "server-only";
 import { cache } from "react";
 import { requireAgency } from "@/modules/accounts";
-import { listCurrentTrips, type Trip } from "@/modules/trips";
+import { getTrips, listCurrentTrips, type Trip } from "@/modules/trips";
 import { getTripDetails, missingReferences, blockingIssues, visaWindow, type ReadinessIssue, type UmrahDetails, type VisaWindow } from "@/modules/umrah";
-import { getConfirmedBookings } from "@/modules/bookings";
+import { getBookingsById, getConfirmedBookings } from "@/modules/bookings";
 import { getCustomers } from "@/modules/customers";
 import { latestPayments, paidByBooking } from "@/modules/finance";
 import { todayISO } from "@/shared/utils/dates";
@@ -36,10 +36,17 @@ export const getSeasonOverview = cache(async () => {
     paidByBooking(db, bookings.map((b) => b.id)),
     latestPayments(db, agency.id, 6),
   ]);
+  // Payments can belong to cancelled bookings or finished trips, which the lists above leave out.
+  const known = new Set(bookings.map((b) => b.id));
+  const older = await getBookingsById(db, recent.map((p) => p.booking_id).filter((x) => !known.has(x)));
+  const [olderCustomers, olderTrips] = await Promise.all([
+    getCustomers(db, older.map((b) => b.customer_id)),
+    getTrips(db, older.map((b) => b.trip_id)),
+  ]);
   const payments = recent.map((p) => {
-    const b = bookings.find((x) => x.id === p.booking_id);
-    const c = b && customers.get(b.customer_id);
-    const trip = b && trips.find((x) => x.id === b.trip_id);
+    const b = bookings.find((x) => x.id === p.booking_id) ?? older.find((x) => x.id === p.booking_id);
+    const c = b && (customers.get(b.customer_id) ?? olderCustomers.get(b.customer_id));
+    const trip = b && (trips.find((x) => x.id === b.trip_id) ?? olderTrips.get(b.trip_id));
     return { ...p, who: c ? `${c.last_name} ${c.first_name}` : "—", trip: trip?.name ?? "—" };
   });
 
@@ -49,6 +56,7 @@ export const getSeasonOverview = cache(async () => {
     const umrah = details.get(t.id);
     const upcoming = t.departure_date >= today;
     const isUmrah = t.kind === "umrah";
+    const holy = isUmrah || t.kind === "hajj";
     const refs = isUmrah && upcoming ? missingReferences(umrah) : [];
     for (const which of refs) alerts.push({ kind: "ref", tripId: t.id, tripName: t.name, which, departure: t.departure_date });
     const mine = bookings.filter((b) => b.trip_id === t.id);
@@ -58,7 +66,7 @@ export const getSeasonOverview = cache(async () => {
       const c = customers.get(b.customer_id);
       if (!c || !upcoming) continue;
       travellers++;
-      const issues = isUmrah ? blockingIssues(c, t.departure_date) : [];
+      const issues = holy ? blockingIssues(c, t.departure_date) : [];
       if (issues.length) {
         notReady++;
         for (const issue of issues)

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { useFormAction } from "@/shared/ui/useFormAction";
 import { createPilgrim } from "../actions";
 import { CustomerFields } from "../CustomerFields";
 
@@ -12,12 +13,12 @@ export function NewPilgrimForm({ currency, trips, initialTrip }: { currency: str
   const tr = useTranslations();
   const t = useTranslations("pilgrims");
   const p = useTranslations("payments");
-  const [state, action, pending] = useActionState(createPilgrim, undefined);
+  const [state, form, pending] = useFormAction(createPilgrim);
   const [tripId, setTripId] = useState(initialTrip);
   const trip = trips.find((x) => x.id === tripId);
 
   return (
-    <form action={action} style={{ display: "grid", gap: 16 }}>
+    <form {...form} style={{ display: "grid", gap: 16 }}>
       {state?.error && (
         <p className="err" role="alert">
           {tr(state.error)}

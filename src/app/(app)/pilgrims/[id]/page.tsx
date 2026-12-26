@@ -3,14 +3,15 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { intlTag, type Locale } from "@/shared/i18n/locales";
 import { formatDate, formatMoney } from "@/shared/utils/dates";
+import { waNumber } from "@/modules/umrah";
 import { getPilgrim } from "../data";
 import { toggleDocument, toggleCancel } from "../actions";
 import { BookingEditForm, BookingForm, PaymentForm, RefundForm } from "./forms";
 import { ConfirmButton } from "@/shared/ui/ConfirmButton";
 
-export default async function PilgrimPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ blocked?: string }> }) {
+export default async function PilgrimPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ blocked?: string; warn?: string }> }) {
   const { id } = await params;
-  const { blocked } = await searchParams;
+  const { blocked, warn } = await searchParams;
   const data = await getPilgrim(id);
   if (!data) notFound();
   const { agency, row, bookings, payments, availableTrips } = data;
@@ -20,6 +21,8 @@ export default async function PilgrimPage({ params, searchParams }: { params: Pr
   const r = await getTranslations("receipt");
   const tag = intlTag((await getLocale()) as Locale);
   const money = (n: number) => formatMoney(n, agency.currency, tag);
+
+  const wa = waNumber(c.phone, agency.country);
 
   const docs = [
     ["photo_ok", t("photo"), c.photo_ok],
@@ -31,7 +34,7 @@ export default async function PilgrimPage({ params, searchParams }: { params: Pr
       <div className="head">
         <div>
           <Link className="btn" href="/pilgrims">
-            ← {t("back")}
+            <span className="arr">←</span> {t("back")}
           </Link>
           <h1 style={{ marginTop: 10 }}>
             {c.last_name} {c.first_name}
@@ -51,14 +54,15 @@ export default async function PilgrimPage({ params, searchParams }: { params: Pr
               {t("contract")}
             </Link>
           )}
-          {!row.trip || row.past ? null : row.issues.length ? (
-            row.issues.map((i) => (
+          {!row.trip || row.past ? null : (
+            <>
+            {row.issues.every((i) => i === "balance") && <span className="b ok">{t("ready")}</span>}
+            {row.issues.map((i) => (
               <span key={i} className={`b ${i === "balance" ? "warn" : "bad"}`}>
                 {t(`issues.${i}`)}
               </span>
-            ))
-          ) : (
-            <span className="b ok">{t("ready")}</span>
+            ))}
+            </>
           )}
         </div>
       </div>
@@ -66,6 +70,12 @@ export default async function PilgrimPage({ params, searchParams }: { params: Pr
       {blocked && (
         <p className="note" role="alert" style={{ marginBottom: 16 }}>
           {t("deleteBlocked")}
+        </p>
+      )}
+
+      {(warn === "booking" || warn === "payment" || warn === "full") && (
+        <p className="note" role="alert" style={{ marginBottom: 16 }}>
+          {t(`warn.${warn}`)}
         </p>
       )}
 
@@ -78,7 +88,7 @@ export default async function PilgrimPage({ params, searchParams }: { params: Pr
                 [
                   [t("sex"), c.sex === "F" ? t("woman") : t("man")],
                   [t("birthDate"), c.birth_date ? formatDate(c.birth_date, tag) : "—"],
-                  [t("phone"), c.phone ? <a href={`https://wa.me/${c.phone.replace(/\D/g, "")}`} dir="ltr">{c.phone}</a> : "—"],
+                  [t("phone"), c.phone ? (wa ? <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" dir="ltr">{c.phone}</a> : <span dir="ltr">{c.phone}</span>) : "—"],
                   [t("family"), c.family_key ?? "—"],
                   [t("passportNo"), c.passport_no ?? "—"],
                   [
@@ -147,7 +157,7 @@ export default async function PilgrimPage({ params, searchParams }: { params: Pr
               </div>
               <div className="kpi gold">
                 <span>{p("balance")}</span>
-                <b className="big" style={{ fontSize: 24 }}>{balance > 0 ? money(balance) : p("full")}</b>
+                <b className="big" style={{ fontSize: 24 }}>{balance > 0 ? money(balance) : cancelled ? "—" : p("full")}</b>
               </div>
             </div>
             {balance > 0 && <PaymentForm bookingId={booking.id} balance={balance} currency={agency.currency} />}

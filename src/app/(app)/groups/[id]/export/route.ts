@@ -7,7 +7,8 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
   const { id } = await params;
   const g = await getGroup(id);
   if (!g) return new NextResponse("Not found", { status: 404 });
-  const nationality = { DZ: "DZA", QA: "QAT", AE: "ARE", SA: "SAU", MA: "MAR", TN: "TUN", OM: "OMN", KW: "KWT", BH: "BHR" }[g.agency.country] ?? "";
+  // Gulf agencies mostly send expatriates: guessing the agency's own nationality would put wrong data in Nusuk.
+  const nationality = { DZ: "DZA", MA: "MAR", TN: "TUN" }[g.agency.country] ?? "";
   const csv = nusukCsv(
     g.pilgrims.map((p) => ({
       last: p.customer.last_name,

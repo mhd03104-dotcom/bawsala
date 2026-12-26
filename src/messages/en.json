@@ -16,7 +16,7 @@
     "help": "Help",
     "support": "WhatsApp support",
     "menu": "Menu",
-    "search": "Search pilgrim, passport or group",
+    "search": "Search name, passport or phone",
     "newPilgrim": "New pilgrim",
     "logout": "Log out",
     "language": "Language",
@@ -83,7 +83,7 @@
     "days": "{n, plural, one {# day} other {# days}}",
     "seats": "{a}/{b} seats",
     "issue": {
-      "passport": "Passport expires too early (6 months needed)",
+      "passport": "Passport missing or expires too early (6 months needed)",
       "vaccine": "Meningitis ACWY vaccine missing",
       "photo": "Photo missing",
       "brn": "{hotel} booking reference missing"
@@ -219,7 +219,9 @@
       "room": "Choose a room type.",
       "price": "The price can't be negative.",
       "booked": "This pilgrim is already in that group.",
-      "bookingSaved": "The booking couldn't be saved. Try again."
+      "bookingSaved": "The booking couldn't be saved. Try again.",
+      "full": "This group is full. Raise its number of seats first, or choose another group.",
+      "paymentTooMuch": "The first payment is more than the price."
     },
     "contract": "Contract",
     "edit": "Edit",
@@ -236,7 +238,13 @@
     "refundTitle": "Refund",
     "refundHint": "A refund is added to the ledger as a negative entry; payments are never edited or deleted.",
     "refundSave": "Record refund",
-    "cancelledNote": "Booking cancelled. Net paid: {paid}."
+    "cancelledNote": "Booking cancelled. Net paid: {paid}.",
+    "more": "Showing {n} of {total}. Use the search to find the others.",
+    "warn": {
+      "booking": "The file is saved, but the pilgrim wasn't added to the group. Add them below.",
+      "payment": "The pilgrim is saved and in the group, but the payment wasn't recorded. Record it below.",
+      "full": "The booking can't be restored: the group is full. Raise its number of seats first."
+    }
   },
   "payments": {
     "title": "Payments",
@@ -461,9 +469,20 @@
   "support": {
     "title": "WhatsApp support",
     "sub": "A question or a problem? Write to us on WhatsApp; we answer in Arabic, French and English.",
-    "button": "Message support"
+    "button": "Message support",
+    "soon": "WhatsApp support opens soon."
   },
   "confirm": {
     "delete": "Delete for good? This can't be undone."
+  },
+  "errorPage": {
+    "title": "This page couldn't load",
+    "text": "Your data is safe. Check your connection and try again.",
+    "retry": "Try again"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This link is old or mistyped, or the file was deleted.",
+    "home": "Back to the dashboard"
   }
 }

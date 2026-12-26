@@ -1,15 +1,15 @@
 "use client";
 
-import { useActionState } from "react";
 import { useTranslations } from "next-intl";
+import { useFormAction } from "@/shared/ui/useFormAction";
 import { addBooking, addPayment, addRefund, editBooking } from "../actions";
 
 export function PaymentForm({ bookingId, balance, currency }: { bookingId: string; balance: number; currency: string }) {
   const tr = useTranslations();
   const p = useTranslations("payments");
-  const [state, action, pending] = useActionState(addPayment, undefined);
+  const [state, form, pending] = useFormAction(addPayment);
   return (
-    <form className="f" action={action}>
+    <form className="f" {...form}>
       <input type="hidden" name="booking_id" value={bookingId} />
       {state?.error && (
         <p className="err full" role="alert">
@@ -50,9 +50,9 @@ export function BookingForm({
 }) {
   const tr = useTranslations();
   const t = useTranslations("pilgrims");
-  const [state, action, pending] = useActionState(addBooking, undefined);
+  const [state, form, pending] = useFormAction(addBooking);
   return (
-    <form className="f" action={action}>
+    <form className="f" {...form}>
       <input type="hidden" name="customer_id" value={customerId} />
       {state?.error && (
         <p className="err full" role="alert">
@@ -104,9 +104,9 @@ export function BookingForm({
 export function BookingEditForm({ bookingId, roomSize, price, currency }: { bookingId: string; roomSize: number; price: number; currency: string }) {
   const tr = useTranslations();
   const t = useTranslations("pilgrims");
-  const [state, action, pending] = useActionState(editBooking, undefined);
+  const [state, form, pending] = useFormAction(editBooking);
   return (
-    <form className="f" action={action}>
+    <form className="f" {...form}>
       <input type="hidden" name="booking_id" value={bookingId} />
       {state?.error && <p className="err full" role="alert">{tr(state.error)}</p>}
       <label>
@@ -132,9 +132,9 @@ export function RefundForm({ bookingId, max, currency }: { bookingId: string; ma
   const tr = useTranslations();
   const t = useTranslations("pilgrims");
   const p = useTranslations("payments");
-  const [state, action, pending] = useActionState(addRefund, undefined);
+  const [state, form, pending] = useFormAction(addRefund);
   return (
-    <form className="f" action={action}>
+    <form className="f" {...form}>
       <input type="hidden" name="booking_id" value={bookingId} />
       {state?.error && <p className="err full" role="alert">{tr(state.error)}</p>}
       <p className="muted full" style={{ margin: 0 }}>{t("refundHint")}</p>

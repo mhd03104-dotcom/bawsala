@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { buildRooms, buildBuses, type RoomGuest } from "../src/modules/umrah/domain/rooming";
 import { visaWindow } from "../src/modules/umrah/domain/season";
 import { blockingIssues } from "../src/modules/umrah/domain/readiness";
-import { waLink, nusukCsv } from "../src/modules/umrah/domain/messages";
+import { departureMessage, waLink, waNumber, nusukCsv } from "../src/modules/umrah/domain/messages";
 
 const g = (id: string, sex: "M" | "F", roomSize: number, family: string | null = null): RoomGuest => ({ id, name: id, sex, roomSize, family });
 
@@ -59,6 +59,21 @@ test("WhatsApp links accept local Algerian and international numbers", () => {
   assert.match(waLink("0551 23 45 67", "hi")!, /^https:\/\/wa\.me\/213551234567\?/);
   assert.match(waLink("+974 6600 5286", "hi")!, /^https:\/\/wa\.me\/97466005286\?/);
   assert.equal(waLink("12", "hi"), null);
+});
+
+test("WhatsApp numbers: Gulf local formats get the agency's country code", () => {
+  assert.equal(waNumber("6600 5286", "QA"), "97466005286");
+  assert.equal(waNumber("050 123 4567", "AE"), "971501234567");
+  assert.equal(waNumber("97466005286", "QA"), "97466005286");
+  assert.equal(waNumber("00213551234567", "QA"), "213551234567");
+  assert.equal(waNumber("+33 6 12 34 56 78", "DZ"), "33612345678");
+  assert.equal(waNumber("05551", "DZ"), null);
+});
+
+test("departure message: each language has its own date", () => {
+  const m = departureMessage({ agency: "A", trip: "T", departure: "20 janv. 2027", departureAr: "20 جانفي 2027", flight: null, makkah: null, madinah: null, guide: null });
+  assert.ok(m.split("— — —")[1].includes("20 جانفي 2027"));
+  assert.ok(!m.split("— — —")[1].includes("janv"));
 });
 
 test("Nusuk CSV escapes and flags missing references", () => {

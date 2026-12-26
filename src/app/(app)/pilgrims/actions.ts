@@ -4,20 +4,37 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireAgency } from "@/modules/accounts";
 import { createCustomer, deleteCustomer, parseCustomerForm, setDocumentFlag, updateCustomer, DOCUMENT_FLAGS, type DocumentFlag } from "@/modules/customers";
-import { bookCustomer, cancelBooking, changeBooking } from "@/modules/bookings";
+import { bookCustomer, cancelBooking, changeBooking, getBooking, seatsTaken } from "@/modules/bookings";
 import { recordPayment, recordRefund } from "@/modules/finance";
+import { getTrips } from "@/modules/trips";
+import type { Db } from "@/shared/supabase/server";
 
 export type ActionState = { error?: string } | undefined;
 const num = (f: FormData, k: string) => Number(String(f.get(k) ?? "").replace(/[\s,]/g, ""));
 
+/** True when every seat of the group is sold. */
+async function isFull(db: Db, tripId: string) {
+  const [trips, taken] = await Promise.all([getTrips(db, [tripId]), seatsTaken(db, tripId)]);
+  const trip = trips.get(tripId);
+  return !!trip && taken >= trip.capacity;
+}
+
 /** New pilgrim: Customers creates the file, Bookings adds them to a group, Finance records the first payment. */
 export async function createPilgrim(_: ActionState, f: FormData): Promise<ActionState> {
   const { db, agency } = await requireAgency();
+  const tripId = String(f.get("trip_id") ?? "");
+  const amount = tripId ? num(f, "amount") : 0;
+  // Check the group and the payment first, so a mistake never leaves a half-saved pilgrim.
+  if (tripId) {
+    if (!Number.isFinite(amount) || amount < 0) return { error: "payments.errors.amount" };
+    if (amount > num(f, "price") + 0.001) return { error: "pilgrims.errors.paymentTooMuch" };
+    if (await isFull(db, tripId)) return { error: "pilgrims.errors.full" };
+  }
   const created = await createCustomer(db, agency.id, parseCustomerForm(f));
   if (!created.ok) return { error: `pilgrims.errors.${created.error}` };
   const id = created.customer.id;
 
-  const tripId = String(f.get("trip_id") ?? "");
+  let warn = "";
   if (tripId) {
     const booked = await bookCustomer(db, agency.id, {
       trip_id: tripId,
@@ -26,19 +43,19 @@ export async function createPilgrim(_: ActionState, f: FormData): Promise<Action
       price: num(f, "price"),
     });
     if (booked.ok) {
-      const amount = num(f, "amount");
       if (amount > 0) {
         const paid = await recordPayment(db, agency.id, { booking_id: booked.booking.id, amount, method: String(f.get("method") ?? "cash") });
         if (paid.ok) {
           revalidatePath("/", "layout");
           redirect(`/receipt/${paid.payment.id}`);
         }
+        warn = "?warn=payment";
       }
-    }
-    // If the booking or payment failed, the file exists: the pilgrim page lets them retry.
+    } else warn = "?warn=booking";
+    // If the booking or payment failed, the file exists: the pilgrim page says so and lets them retry.
   }
   revalidatePath("/", "layout");
-  redirect(`/pilgrims/${id}`);
+  redirect(`/pilgrims/${id}${warn}`);
 }
 
 export async function toggleDocument(f: FormData) {
@@ -53,6 +70,7 @@ export async function toggleDocument(f: FormData) {
 export async function addBooking(_: ActionState, f: FormData): Promise<ActionState> {
   const { db, agency } = await requireAgency();
   const customerId = String(f.get("customer_id") ?? "");
+  if (await isFull(db, String(f.get("trip_id") ?? ""))) return { error: "pilgrims.errors.full" };
   const res = await bookCustomer(db, agency.id, {
     trip_id: String(f.get("trip_id") ?? ""),
     customer_id: customerId,
@@ -103,7 +121,14 @@ export async function editBooking(_: ActionState, f: FormData): Promise<ActionSt
 
 export async function toggleCancel(f: FormData) {
   const { db } = await requireAgency();
-  await cancelBooking(db, String(f.get("booking_id") ?? ""), f.get("cancel") === "true");
+  const id = String(f.get("booking_id") ?? "");
+  const cancel = f.get("cancel") === "true";
+  if (!cancel) {
+    // The seat may have been sold to someone else since the cancellation.
+    const booking = await getBooking(db, id);
+    if (booking && (await isFull(db, booking.trip_id))) redirect(`/pilgrims/${booking.customer_id}?warn=full`);
+  }
+  await cancelBooking(db, id, cancel);
   revalidatePath("/", "layout");
 }
 

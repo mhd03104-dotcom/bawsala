@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
 import { useTranslations } from "next-intl";
+import { useFormAction } from "@/shared/ui/useFormAction";
 import type { NewCustomer } from "@/modules/customers";
 import { updatePilgrim } from "../../actions";
 import { CustomerFields } from "../../CustomerFields";
@@ -10,9 +10,9 @@ import { CustomerFields } from "../../CustomerFields";
 export function EditPilgrimForm({ id, value }: { id: string; value: NewCustomer }) {
   const tr = useTranslations();
   const t = useTranslations("pilgrims");
-  const [state, action, pending] = useActionState(updatePilgrim, undefined);
+  const [state, form, pending] = useFormAction(updatePilgrim);
   return (
-    <form action={action} style={{ display: "grid", gap: 16 }}>
+    <form {...form} style={{ display: "grid", gap: 16 }}>
       <input type="hidden" name="id" value={id} />
       {state?.error && <p className="err" role="alert">{tr(state.error)}</p>}
       <CustomerFields value={value} />

@@ -29,6 +29,7 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
     agency: agency.name,
     trip: trip.name,
     departure: formatDate(trip.departure_date, "fr-FR"),
+    departureAr: formatDate(trip.departure_date, "ar-DZ"),
     flight: trip.flight,
     makkah: umrah?.makkah_hotel ?? null,
     madinah: umrah?.madinah_hotel ?? null,
@@ -51,15 +52,15 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
     <>
       <div className="head">
         <div>
-          <Link className="btn" href="/groups">← {gr("title")}</Link>
+          <Link className="btn" href="/groups"><span className="arr">←</span> {gr("title")}</Link>
           <h1 style={{ marginTop: 10 }}>{trip.name}</h1>
           <p className="sub-t">
-            {gr(`kinds.${trip.kind}`)} · {formatDate(trip.departure_date, tag)} → {formatDate(trip.return_date, tag)}
+            {gr(`kinds.${trip.kind}`)} · {formatDate(trip.departure_date, tag)} <span className="arr">→</span> {formatDate(trip.return_date, tag)}
             {trip.flight ? ` · ${trip.flight}` : ""}
           </p>
         </div>
         <div style={{ textAlign: "end" }}>
-          {g.holy && (
+          {g.visa && (
             <div>
               <span className="muted">{gr("visaWindow")} </span>
               <VisaBadge visa={g.visa} />
@@ -74,13 +75,13 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
       <div className="g3">
         <section className="card kpi">
           <span>{gr("capacity")}</span>
-          <b className="big">{g.pilgrims.length} / {trip.capacity}</b>
+          <b className="big"><bdi dir="ltr">{g.pilgrims.length} / {trip.capacity}</bdi></b>
           <div className="meter"><i style={{ width: `${Math.min(100, (g.pilgrims.length / trip.capacity) * 100)}%` }} /></div>
         </section>
         <section className="card kpi">
           <span>{pl("ready")}</span>
           <b className="big">{g.pilgrims.length ? Math.round((ready / g.pilgrims.length) * 100) : 0}%</b>
-          <span className={`b ${ready === g.pilgrims.length ? "ok" : "bad"}`}>{ready} / {g.pilgrims.length}</span>
+          <span className={`b ${ready === g.pilgrims.length ? "ok" : "bad"}`}><bdi dir="ltr">{ready} / {g.pilgrims.length}</bdi></span>
         </section>
         <section className="card kpi gold">
           <span>{pay("balance")}</span>
@@ -196,7 +197,7 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
               <p className="muted" style={{ marginTop: 0 }}>{t("waHint")}</p>
               {contacts.length === 0 && <p className="muted">{t("noPhone")}</p>}
               {contacts.map((p) => {
-                const link = waLink(p.customer.phone, message);
+                const link = waLink(p.customer.phone, message, agency.country);
                 return (
                   <div className="kd" key={p.booking.id}>
                     <span>

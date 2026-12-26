@@ -14,8 +14,9 @@ async function pickLocale(): Promise<Locale> {
   return defaultLocale;
 }
 
-export default getRequestConfig(async () => {
-  const locale = await pickLocale();
+export default getRequestConfig(async ({ locale: asked }) => {
+  // Printed papers ask for a specific language (French + Arabic side by side); pages follow the user.
+  const locale = isLocale(asked) ? asked : await pickLocale();
   return {
     locale,
     messages: (await import(`../messages/${locale}.json`)).default,

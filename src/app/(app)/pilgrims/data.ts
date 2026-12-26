@@ -6,6 +6,7 @@ import { getTrips, listCurrentTrips, type Trip } from "@/modules/trips";
 import { paidByBooking, getPaymentsForBookings, type PaymentRow } from "@/modules/finance";
 import { blockingIssues, type ReadinessIssue } from "@/modules/umrah";
 import { todayISO } from "@/shared/utils/dates";
+import { isId } from "@/shared/utils/ids";
 
 export type PilgrimIssue = ReadinessIssue | "balance";
 export type PilgrimRow = {
@@ -49,6 +50,7 @@ export async function listPilgrims(q: string) {
 }
 
 export async function getPilgrim(id: string) {
+  if (!isId(id)) return null;
   const { db, agency } = await requireAgency();
   const today = todayISO(agency.time_zone);
   const customer = await getCustomer(db, id);

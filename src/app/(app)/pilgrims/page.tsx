@@ -6,12 +6,14 @@ import { Icon } from "@/shared/ui/Icon";
 import { listPilgrims, type PilgrimRow } from "./data";
 
 const FILTERS = ["all", "notReady", "balance", "ready"] as const;
+/** Long lists are cut on screen (never in the counts); the search finds the rest. */
+const MAX_ROWS = 200;
 type Filter = (typeof FILTERS)[number];
 
 function keep(r: PilgrimRow, f: Filter) {
   if (f === "notReady") return r.issues.some((i) => i !== "balance");
   if (f === "balance") return r.balance > 0;
-  if (f === "ready") return !!r.trip && !r.past && r.issues.length === 0;
+  if (f === "ready") return !!r.trip && !r.past && r.issues.every((i) => i === "balance");
   return true;
 }
 
@@ -21,8 +23,10 @@ export default async function PilgrimsPage({ searchParams }: { searchParams: Pro
   const filter: Filter = (FILTERS as readonly string[]).includes(sp.f ?? "") ? (sp.f as Filter) : "all";
   const { agency, rows } = await listPilgrims(q);
   const t = await getTranslations("pilgrims");
+  const pay = await getTranslations("payments");
   const tag = intlTag((await getLocale()) as Locale);
-  const shown = rows.filter((r) => keep(r, filter));
+  const matching = rows.filter((r) => keep(r, filter));
+  const shown = matching.slice(0, MAX_ROWS);
   const link = (f: Filter) => `/pilgrims?${new URLSearchParams({ ...(q ? { q } : {}), ...(f !== "all" ? { f } : {}) })}`;
 
   return (
@@ -60,7 +64,7 @@ export default async function PilgrimsPage({ searchParams }: { searchParams: Pro
                 <th>{t("identity")}</th>
                 <th>{t("group")}</th>
                 <th>{t("passportExpiry")}</th>
-                <th className="n">{t("price")}</th>
+                <th className="n">{pay("paid")}</th>
                 <th>{t("status")}</th>
               </tr>
             </thead>
@@ -89,14 +93,15 @@ export default async function PilgrimsPage({ searchParams }: { searchParams: Pro
                   <td>
                     {!r.trip || r.past ? (
                       <span className="b neu">—</span>
-                    ) : r.issues.length ? (
-                      r.issues.map((i) => (
+                    ) : (
+                      <>
+                      {r.issues.every((i) => i === "balance") && <span className="b ok">{t("ready")}</span>}
+                      {r.issues.map((i) => (
                         <span key={i} className={`b ${i === "balance" ? "warn" : "bad"}`}>
                           {t(`issues.${i}`)}
                         </span>
-                      ))
-                    ) : (
-                      <span className="b ok">{t("ready")}</span>
+                      ))}
+                      </>
                     )}
                   </td>
                 </tr>
@@ -104,6 +109,7 @@ export default async function PilgrimsPage({ searchParams }: { searchParams: Pro
             </tbody>
           </table>
         )}
+        {matching.length > shown.length && <p className="empty">{t("more", { n: shown.length, total: matching.length })}</p>}
       </section>
     </>
   );

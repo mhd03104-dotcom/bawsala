@@ -17,7 +17,7 @@ export default async function EditGroupPage({ params, searchParams }: { params: 
     <>
       <div className="head">
         <div>
-          <Link className="btn" href={`/groups/${id}`}>← {g.trip.name}</Link>
+          <Link className="btn" href={`/groups/${id}`}><span className="arr">←</span> {g.trip.name}</Link>
           <h1 style={{ marginTop: 10 }}>{t("editTitle")}</h1>
         </div>
       </div>

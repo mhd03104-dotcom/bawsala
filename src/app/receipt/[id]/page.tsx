@@ -8,12 +8,14 @@ import { getCustomer } from "@/modules/customers";
 import { getTrips } from "@/modules/trips";
 import { intlTag, type Locale } from "@/shared/i18n/locales";
 import { formatDate, formatMoney } from "@/shared/utils/dates";
+import { isId } from "@/shared/utils/ids";
 import { Logo } from "@/shared/ui/Icon";
 import { PrintButton } from "./PrintButton";
 
 /** Printable receipt. Shown in the agency's current language plus Arabic, so it works for any pilgrim. */
 export default async function ReceiptPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (!isId(id)) notFound();
   const { db, agency } = await requireAgency();
   const payment = await getPayment(db, id);
   if (!payment) notFound();
@@ -64,7 +66,7 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
       <div className="actions">
         {customer && (
           <Link className="btn" href={`/pilgrims/${customer.id}`}>
-            ← {t("back")}
+            <span className="arr">←</span> {t("back")}
           </Link>
         )}
         <PrintButton label={t("print")} />

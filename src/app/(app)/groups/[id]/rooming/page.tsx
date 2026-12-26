@@ -18,7 +18,7 @@ export default async function RoomingPage({ params }: { params: Promise<{ id: st
     <>
       <div className="head">
         <div>
-          <Link className="btn noprint" href={`/groups/${g.trip.id}`}>← {g.trip.name}</Link>
+          <Link className="btn noprint" href={`/groups/${g.trip.id}`}><span className="arr">←</span> {g.trip.name}</Link>
           <h1 style={{ marginTop: 10 }}>{t("title")} · {g.trip.name}</h1>
           <p className="sub-t">
             {g.agency.name}

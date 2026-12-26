@@ -1,4 +1,5 @@
 import type { Db } from "@/shared/supabase/server";
+import { selectAll, selectIn } from "@/shared/supabase/batch";
 import type { DocumentFlag, NewCustomer } from "../domain/customer";
 
 const COLS =
@@ -8,9 +9,8 @@ export type CustomerFile = NewCustomer & { id: string };
 
 export async function byIds(db: Db, ids: string[]): Promise<Map<string, CustomerFile>> {
   if (!ids.length) return new Map();
-  const { data, error } = await db.from("customers").select(COLS).in("id", ids);
-  if (error) throw error;
-  return new Map((data ?? []).map((c) => [c.id as string, c as CustomerFile]));
+  const data = await selectIn(ids, (c, from, to) => db.from("customers").select(COLS).in("id", c).order("id").range(from, to));
+  return new Map(data.map((c) => [c.id as string, c as CustomerFile]));
 }
 
 export async function byId(db: Db, id: string): Promise<CustomerFile | null> {
@@ -19,19 +19,20 @@ export async function byId(db: Db, id: string): Promise<CustomerFile | null> {
   return (data as CustomerFile) ?? null;
 }
 
-/** All customers of the agency, optionally matching a name or passport number. */
+/** All customers of the agency, optionally matching names, passport or phone. Every word must match somewhere, so "saadi karim" works. */
 export async function search(db: Db, agencyId: string, q: string): Promise<CustomerFile[]> {
-  let query = db.from("customers").select(COLS).eq("agency_id", agencyId).order("last_name").limit(500);
-  const term = q.trim().replace(/[%,()]/g, " ").trim();
-  if (term) {
-    const like = `%${term}%`;
-    query = query.or(
-      `last_name.ilike.${like},first_name.ilike.${like},passport_no.ilike.${like},last_name_ar.ilike.${like},first_name_ar.ilike.${like},phone.ilike.${like}`,
-    );
-  }
-  const { data, error } = await query;
-  if (error) throw error;
-  return (data ?? []) as CustomerFile[];
+  const words = q.replace(/[%,()"\\*]/g, " ").split(/\s+/).filter(Boolean).slice(0, 5);
+  const data = await selectAll((from, to) => {
+    let query = db.from("customers").select(COLS).eq("agency_id", agencyId);
+    for (const w of words) {
+      const like = `%${w}%`;
+      query = query.or(
+        ["last_name", "first_name", "passport_no", "last_name_ar", "first_name_ar", "phone"].map((c) => `${c}.ilike.${like}`).join(","),
+      );
+    }
+    return query.order("last_name").order("id").range(from, to);
+  });
+  return data as CustomerFile[];
 }
 
 export async function insert(db: Db, agencyId: string, c: NewCustomer): Promise<CustomerFile> {

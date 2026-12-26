@@ -8,6 +8,7 @@ import { paidByBooking } from "@/modules/finance";
 import { getSubagents, type Subagent } from "@/modules/subagents";
 import { blockingIssues, getTripDetails, missingReferences, visaWindow, type ReadinessIssue, type RoomGuest, type UmrahDetails, type VisaWindow } from "@/modules/umrah";
 import { todayISO } from "@/shared/utils/dates";
+import { isId } from "@/shared/utils/ids";
 
 export type GroupPilgrim = {
   booking: BookingRow;
@@ -20,6 +21,7 @@ export type GroupPilgrim = {
 
 /** Everything a group page needs, composed from modules' public functions. */
 export const getGroup = cache(async (id: string) => {
+  if (!isId(id)) return null;
   const { db, agency } = await requireAgency();
   const today = todayISO(agency.time_zone);
   const trip = (await getTrips(db, [id])).get(id) as Trip | undefined;
@@ -56,7 +58,7 @@ export const getGroup = cache(async (id: string) => {
     roomSize: p.booking.room_size,
   }));
 
-  const visa: VisaWindow | null = holy ? visaWindow(trip.departure_date, today) : null;
+  const visa: VisaWindow | null = trip.kind === "umrah" ? visaWindow(trip.departure_date, today) : null;
   return {
     agency,
     today,
@@ -66,7 +68,7 @@ export const getGroup = cache(async (id: string) => {
     upcoming,
     returned: trip.return_date < today || trip.departure_date < today,
     visa,
-    missingRefs: holy && upcoming ? missingReferences(umrah) : [],
+    missingRefs: trip.kind === "umrah" && upcoming ? missingReferences(umrah) : [],
     pilgrims,
     guests,
     subagents,

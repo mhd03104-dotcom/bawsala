@@ -26,7 +26,7 @@ export default async function AgentStatement({ params }: { params: Promise<{ id:
     <>
       <div className="head">
         <div>
-          <Link className="btn noprint" href="/agents">← {t("title")}</Link>
+          <Link className="btn noprint" href="/agents"><span className="arr">←</span> {t("title")}</Link>
           <h1 style={{ marginTop: 10 }}>{t("statementTitle", { name: agent.name })}</h1>
           <p className="sub-t">{agency.name} · {formatDate(todayISO(agency.time_zone), tag)}</p>
         </div>

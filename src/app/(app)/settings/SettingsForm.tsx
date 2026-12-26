@@ -1,15 +1,15 @@
 "use client";
 
-import { useActionState } from "react";
 import { useTranslations } from "next-intl";
+import { useFormAction } from "@/shared/ui/useFormAction";
 import { saveAgency, type FormState } from "@/modules/accounts/actions/auth";
 
 export function SettingsForm({ name, license, country, currency }: { name: string; license: string | null; country: string; currency: string }) {
   const t = useTranslations("settings");
   const c = useTranslations("countries");
-  const [state, action, pending] = useActionState<FormState, FormData>(saveAgency, undefined);
+  const [state, form, pending] = useFormAction<NonNullable<FormState>>(saveAgency);
   return (
-    <form className="f" action={action}>
+    <form className="f" {...form}>
       {state?.error && <p className="err full" role="alert">{t(state.error)}</p>}
       <label>
         {t("name")}

@@ -16,7 +16,7 @@
     "help": "Aide",
     "support": "Support WhatsApp",
     "menu": "Menu",
-    "search": "Rechercher un pèlerin, un passeport ou un groupe",
+    "search": "Rechercher un nom, passeport ou téléphone",
     "newPilgrim": "Nouveau pèlerin",
     "logout": "Déconnexion",
     "language": "Langue",
@@ -83,7 +83,7 @@
     "days": "{n, plural, one {# jour} other {# jours}}",
     "seats": "{a}/{b} places",
     "issue": {
-      "passport": "Passeport expire trop tôt (6 mois requis)",
+      "passport": "Passeport manquant ou expirant trop tôt (6 mois requis)",
       "vaccine": "Vaccin méningite ACWY manquant",
       "photo": "Photo manquante",
       "brn": "Référence d'hôtel {hotel} manquante"
@@ -219,7 +219,9 @@
       "room": "Choisissez un type de chambre.",
       "price": "Le prix ne peut pas être négatif.",
       "booked": "Ce pèlerin est déjà inscrit dans ce groupe.",
-      "bookingSaved": "L'inscription n'a pas pu être enregistrée. Réessayez."
+      "bookingSaved": "L'inscription n'a pas pu être enregistrée. Réessayez.",
+      "full": "Ce groupe est complet. Augmentez d'abord le nombre de places ou choisissez un autre groupe.",
+      "paymentTooMuch": "Le premier versement dépasse le prix."
     },
     "contract": "Contrat",
     "edit": "Modifier",
@@ -236,7 +238,13 @@
     "refundTitle": "Remboursement",
     "refundHint": "Le remboursement est ajouté au registre comme une écriture négative ; les paiements ne sont jamais modifiés ni supprimés.",
     "refundSave": "Enregistrer le remboursement",
-    "cancelledNote": "Réservation annulée. Payé net : {paid}."
+    "cancelledNote": "Réservation annulée. Payé net : {paid}.",
+    "more": "{n} affichés sur {total}. Utilisez la recherche pour trouver les autres.",
+    "warn": {
+      "booking": "Le dossier est enregistré, mais le pèlerin n'a pas été ajouté au groupe. Ajoutez-le ci-dessous.",
+      "payment": "Le pèlerin est enregistré et inscrit au groupe, mais le versement n'a pas été enregistré. Saisissez-le ci-dessous.",
+      "full": "Impossible de rétablir la réservation : le groupe est complet. Augmentez d'abord le nombre de places."
+    }
   },
   "payments": {
     "title": "Paiements",
@@ -461,9 +469,20 @@
   "support": {
     "title": "Support WhatsApp",
     "sub": "Une question ou un problème ? Écrivez-nous sur WhatsApp, nous répondons en français et en arabe.",
-    "button": "Écrire au support"
+    "button": "Écrire au support",
+    "soon": "Le support WhatsApp ouvre bientôt."
   },
   "confirm": {
     "delete": "Supprimer définitivement ? Cette action ne peut pas être annulée."
+  },
+  "errorPage": {
+    "title": "Cette page n'a pas pu s'afficher",
+    "text": "Vos données sont en sécurité. Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Ce lien est ancien ou mal saisi, ou le dossier a été supprimé.",
+    "home": "Retour au tableau de bord"
   }
 }

@@ -15,6 +15,9 @@ export {
   countForTrip as countTripBookings,
   forSubagents as getSubagentBookings,
   byId as getBooking,
+  byIds as getBookingsById,
+  allConfirmed as getAllConfirmedBookings,
+  seatsTaken,
   type BookingRow,
 } from "./db/bookings";
 

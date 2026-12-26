@@ -2,7 +2,8 @@
 export function departureMessage(p: {
   agency: string;
   trip: string;
-  departure: string; // formatted
+  departure: string; // formatted, French
+  departureAr: string; // formatted, Arabic
   flight: string | null;
   makkah: string | null;
   madinah: string | null;
@@ -24,7 +25,7 @@ export function departureMessage(p: {
   const ar = [
     `السلام عليكم${p.name ? ` ${p.name}` : ""}،`,
     "",
-    `موعد سفر رحلتكم «${p.trip}» يوم ${p.departure}.`,
+    `موعد سفر رحلتكم «${p.trip}» يوم ${p.departureAr}.`,
     p.flight && `الرحلة: ${p.flight}`,
     p.makkah && `فندق مكة: ${p.makkah}`,
     p.madinah && `فندق المدينة: ${p.madinah}`,
@@ -36,15 +37,35 @@ export function departureMessage(p: {
   return [...fr, "", "— — —", "", ...ar].filter((l): l is string => typeof l === "string").join("\n");
 }
 
-/** wa.me link for a phone number in any common format; null when the number is unusable. */
-export function waLink(phone: string | null, text: string): string | null {
+/** Country code, and how many digits a mobile number has after it (without the leading 0). */
+const PHONES: Record<string, { cc: string; len: number }> = {
+  DZ: { cc: "213", len: 9 },
+  QA: { cc: "974", len: 8 },
+  AE: { cc: "971", len: 9 },
+  SA: { cc: "966", len: 9 },
+  MA: { cc: "212", len: 9 },
+  TN: { cc: "216", len: 8 },
+  OM: { cc: "968", len: 8 },
+  KW: { cc: "965", len: 8 },
+  BH: { cc: "973", len: 8 },
+};
+
+/** Phone number in WhatsApp format (digits with country code); null when it is unusable. Local numbers get the agency's country code. */
+export function waNumber(phone: string | null, country = "DZ"): string | null {
   if (!phone) return null;
-  let digits = phone.replace(/\D/g, "");
-  if (digits.startsWith("00")) digits = digits.slice(2);
-  // Local Algerian mobile (05/06/07…) → +213
-  if (/^0[567]\d{8}$/.test(digits)) digits = "213" + digits.slice(1);
-  if (digits.length < 9) return null;
-  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+  const digits = phone.replace(/\D/g, "");
+  if (digits.startsWith("00")) return digits.length >= 11 ? digits.slice(2) : null;
+  if (phone.trim().startsWith("+")) return digits.length >= 9 ? digits : null;
+  const rule = PHONES[country] ?? PHONES.DZ;
+  const local = digits.replace(/^0/, "");
+  if (local.length === rule.len) return rule.cc + local;
+  return digits.length >= 10 && !digits.startsWith("0") ? digits : null;
+}
+
+/** wa.me link with the message already written; null when the number is unusable. */
+export function waLink(phone: string | null, text: string, country = "DZ"): string | null {
+  const n = waNumber(phone, country);
+  return n && `https://wa.me/${n}?text=${encodeURIComponent(text)}`;
 }
 
 /** CSV for fast manual entry in Nusuk Masar. Not an official Nusuk integration. */
