@@ -41,7 +41,7 @@ export default async function ReportsPage() {
                 <td><b>{formatMonth(m.id, tag)}</b></td>
                 <td className="n">{m.totals.trips}</td>
                 <td className="n">{m.totals.pilgrims}</td>
-                <td>{badge(m.sent, m.over)}</td>
+                <td>{!m.sent && m.over && m.totals.trips === 0 ? <span className="b neu">{t("noDepartures")}</span> : badge(m.sent, m.over)}</td>
                 <td className="n"><Link className="btn" href={`/reports/${m.id}`}>{t("open")}</Link></td>
               </tr>
             ))}

@@ -639,6 +639,7 @@
       "isBack": "عاد",
       "isTravelling": "في الرحلة",
       "isMissing": "لم يعد"
-    }
+    },
+    "noDepartures": "لا رحلات"
   }
 }

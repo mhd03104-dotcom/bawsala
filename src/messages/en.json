@@ -639,6 +639,7 @@
       "isBack": "Rentré",
       "isTravelling": "En voyage",
       "isMissing": "Non rentré"
-    }
+    },
+    "noDepartures": "No departures"
   }
 }
