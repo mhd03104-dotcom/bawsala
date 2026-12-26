@@ -9,7 +9,7 @@ import { insertTrip, remove, update } from "./db/trips";
 import { validateTrip, type NewTrip, type Trip, type TripError } from "./domain/trip";
 
 export { TRIP_KINDS, parseTripForm, type Trip, type TripKind, type NewTrip, type TripError } from "./domain/trip";
-export { listCurrent as listCurrentTrips, byIds as getTrips, listDeparted as listDepartedTrips } from "./db/trips";
+export { listCurrent as listCurrentTrips, byIds as getTrips, listDeparted as listDepartedTrips, departingBetween as listDeparturesBetween } from "./db/trips";
 
 export async function createTrip(
   db: Db,

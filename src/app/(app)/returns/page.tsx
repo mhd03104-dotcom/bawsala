@@ -12,8 +12,9 @@ import { CopyBox } from "../groups/[id]/client";
 export default async function ReturnsPage({ searchParams }: { searchParams: Promise<{ group?: string }> }) {
   const { db, agency } = await requireAgency();
   const today = todayISO(agency.time_zone);
-  const trips = await listDepartedTrips(db, agency.id, today, addDays(today, -90));
   const { group } = await searchParams;
+  // The page lists recent groups; a link to one group (from an ONPO report) also finds older ones.
+  const trips = await listDepartedTrips(db, agency.id, today, addDays(today, group ? -400 : -90));
   const shown = group ? trips.filter((t) => t.id === group) : trips;
   const bookings = await getConfirmedBookings(db, shown.map((t) => t.id));
   const customers = await getCustomers(db, bookings.map((b) => b.customer_id));

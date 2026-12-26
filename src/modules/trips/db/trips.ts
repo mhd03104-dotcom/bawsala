@@ -1,5 +1,5 @@
 import type { Db } from "@/shared/supabase/server";
-import { selectIn } from "@/shared/supabase/batch";
+import { selectAll, selectIn } from "@/shared/supabase/batch";
 import type { NewTrip, Trip } from "../domain/trip";
 
 const COLS = "id, agency_id, kind, name, departure_date, return_date, capacity, price, currency, flight";
@@ -30,6 +30,14 @@ export async function byIds(db: Db, ids: string[]): Promise<Map<string, Trip>> {
   if (!ids.length) return new Map();
   const data = await selectIn(ids, (c, from, to) => db.from("trips").select(COLS).in("id", c).order("id").range(from, to));
   return new Map(data.map((r) => [r.id as string, { ...r, price: Number(r.price) } as Trip]));
+}
+
+/** Trips leaving between two dates, both included (activity reports). */
+export async function departingBetween(db: Db, agencyId: string, from: string, to: string): Promise<Trip[]> {
+  const data = await selectAll((a, b) =>
+    db.from("trips").select(COLS).eq("agency_id", agencyId).gte("departure_date", from).lte("departure_date", to).order("departure_date").order("id").range(a, b),
+  );
+  return data.map((r) => ({ ...r, price: Number(r.price) }) as Trip);
 }
 
 /** Trips that have left, newest first, back to `since` (return check-in). */

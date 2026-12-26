@@ -1,5 +1,5 @@
 /**
- * Umrah & Hajj module (specialised). Owns: umrah_trip_details.
+ * Umrah & Hajj module (specialised). Owns: umrah_trip_details, onpo_reports.
  * Season calendar, visa windows, Nusuk hotel references; later readiness rules,
  * Nusuk export, return check-in and ONPO reports.
  */
@@ -12,4 +12,6 @@ export function missingReferences(d: { brn_makkah: string | null; brn_madinah: s
 }
 export { blockingIssues, type ReadinessIssue } from "./domain/readiness";
 export { buildRooms, roomStats, buildBuses, type Room, type RoomGuest, type Seat } from "./domain/rooming";
+export { parsePeriod, seasonMonths, buildReport, SEASON_ID, ANNUAL_REPORT_DUE, type ReportPeriod, type ReportPilgrim, type ReportTrip } from "./domain/report";
+export { notes as getReportNotes, saveNote as saveReportNote, type ReportNote } from "./db/reports";
 export { departureMessage, waLink, waNumber, nusukCsv } from "./domain/messages";

@@ -204,6 +204,32 @@ h2 + .file { border-top: 0; padding-top: 0; }
 .cam { display: none; }
 @media (pointer: coarse) { .cam { display: inline-flex; } .file .btn { min-height: 40px; } }
 
+/* ONPO report */
+textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; resize: vertical; }
+.todo { margin: 0 0 14px; padding-inline-start: 18px; display: grid; gap: 4px; }
+.todo:empty { display: none; }
+.report h1 { margin: 16px 0 4px; font-size: 24px; }
+.report h2 { margin: 22px 0 8px; break-after: avoid; }
+.report-top { border-bottom: 3px solid var(--royal); padding-bottom: 12px; align-items: flex-start; }
+.report tr { break-inside: avoid; }
+.sums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.sums div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.sums dt { color: var(--mute); font-size: 13px; }
+.sums dd { margin: 0; font-size: 22px; font-weight: 700; }
+.report-end { break-inside: avoid; }
+.report .date { white-space: nowrap; }
+@media (max-width: 700px) { .sums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.report-sign { margin: 48px 0 40px; margin-inline-start: auto; width: 260px; border-top: 1px solid var(--mute); padding-top: 6px; text-align: center; color: var(--mute); font-size: 13px; break-inside: avoid; }
+@media print {
+  :root { color-scheme: light !important; }
+  .report { border: 0; padding: 0; font-size: 12px; break-inside: auto; }
+  .report td, .report th { padding: 5px 6px; }
+  .report h2 { margin-top: 14px; }
+  .sums { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .sums div { padding: 4px 8px; }
+  .report-sign { margin: 30px 0 0; margin-inline-start: auto; }
+}
+
 /* Instant feedback: a button that is saving shows a spinner. */
 .btn:disabled { position: relative; color: transparent !important; }
 .btn:disabled::after { content: ""; position: absolute; inset: 0; margin: auto; width: 16px; height: 16px; border-radius: 50%;

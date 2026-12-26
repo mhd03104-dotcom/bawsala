@@ -28,6 +28,11 @@ export function formatDate(iso: string, tag: string): string {
   });
 }
 
+/** "2026-12" → "décembre 2026". */
+export function formatMonth(month: string, tag: string): string {
+  return new Date(`${month}-01T00:00:00Z`).toLocaleDateString(tag, { month: "long", year: "numeric", timeZone: "UTC" });
+}
+
 export function formatMoney(amount: number, currency: string, tag: string): string {
   try {
     return new Intl.NumberFormat(tag, { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);

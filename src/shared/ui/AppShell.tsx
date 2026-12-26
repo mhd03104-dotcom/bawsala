@@ -15,14 +15,16 @@ export type ShellProps = {
   groups: ShellGroup[];
   badges: Partial<Record<"pilgrims" | "returns", number>>;
   alerts: number;
+  /** ONPO reports: agencies in Algeria only. */
+  reports: boolean;
   signOut: () => Promise<void>;
 };
 
-const MAIN: IconName[] = ["dashboard", "calendar", "groups", "pilgrims", "logistics", "payments", "agents", "docs", "returns"];
+const MAIN: IconName[] = ["dashboard", "calendar", "groups", "pilgrims", "logistics", "payments", "agents", "docs", "returns", "reports"];
 const UTIL: IconName[] = ["settings", "help", "support"];
 const href = (k: string) => `/${k}`;
 
-export function AppShell({ children, initials, groups, badges, alerts, signOut }: ShellProps) {
+export function AppShell({ children, initials, groups, badges, alerts, reports, signOut }: ShellProps) {
   const t = useTranslations("nav");
   const path = usePathname();
   const router = useRouter();
@@ -97,7 +99,7 @@ export function AppShell({ children, initials, groups, badges, alerts, signOut }
       </header>
 
       <nav className="side" aria-label="Bawsala">
-        {MAIN.map((k) =>
+        {MAIN.filter((k) => k !== "reports" || reports).map((k) =>
           k === "groups" ? (
             <div key={k}>
               <button
