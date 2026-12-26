@@ -45,8 +45,9 @@ export async function updateGroup(_: NewGroupState, f: FormData): Promise<NewGro
 }
 
 export async function removeGroup(f: FormData) {
-  const { db } = await requireAgency();
+  const { db, agency } = await requireAgency();
   const id = String(f.get("id") ?? "");
+  if (agency.role !== "owner") redirect(`/groups/${id}`);
   if ((await countTripBookings(db, id)) > 0) redirect(`/groups/${id}/edit?blocked=1`);
   const res = await deleteTrip(db, id);
   revalidatePath("/", "layout");

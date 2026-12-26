@@ -6,7 +6,7 @@ import type { NewCustomer } from "@/modules/customers";
 const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 14 } as const;
 
 /** Identity and passport fields, shared by the new-pilgrim and edit forms. */
-export function CustomerFields({ value }: { value?: Partial<NewCustomer> }) {
+export function CustomerFields({ value, nationalities }: { value?: Partial<NewCustomer>; nationalities: { value: string; label: string }[] }) {
   const t = useTranslations("pilgrims");
   const v = value ?? {};
   return (
@@ -55,6 +55,15 @@ export function CustomerFields({ value }: { value?: Partial<NewCustomer> }) {
       <fieldset className="card" style={{ margin: 0 }}>
         <legend>{t("passport")}</legend>
         <div style={grid}>
+          <label>
+            {t("nationality")}
+            <select className="in" name="nationality" defaultValue={v.nationality ?? ""}>
+              <option value="">—</option>
+              {nationalities.map((n) => (
+                <option key={n.value} value={n.value}>{n.label}</option>
+              ))}
+            </select>
+          </label>
           <label>
             {t("passportNo")}
             <input name="passport_no" dir="ltr" autoComplete="off" defaultValue={v.passport_no ?? ""} style={{ textTransform: "uppercase" }} />

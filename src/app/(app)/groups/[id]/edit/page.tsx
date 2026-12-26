@@ -23,7 +23,7 @@ export default async function EditGroupPage({ params, searchParams }: { params: 
       </div>
       {blocked && <p className="note" role="alert" style={{ marginBottom: 16 }}>{t("deleteBlocked")}</p>}
       <NewGroupForm currency={g.agency.currency} trip={g.trip} />
-      {g.pilgrims.length === 0 ? (
+      {g.agency.role !== "owner" ? null : g.pilgrims.length === 0 ? (
         <form action={removeGroup}>
           <input type="hidden" name="id" value={id} />
           <ConfirmButton label={t("delete")} question={confirm("delete")} />

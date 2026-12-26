@@ -9,7 +9,8 @@ import { createClient, type Db } from "@/shared/supabase/server";
 import { firstAgencyOf, type Agency } from "./db/agency";
 
 export { COUNTRIES, CURRENCIES, type CountryCode } from "./domain/countries";
-export type { Agency } from "./db/agency";
+export type { Agency, Role } from "./db/agency";
+export { team as getTeam, pendingInvites as getPendingInvites, inviteInfo as getInviteInfo, type Member, type Invite } from "./db/team";
 
 export type Session = { db: Db; user: { id: string; email: string } };
 

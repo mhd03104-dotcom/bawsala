@@ -73,10 +73,10 @@ export default async function AgentStatement({ params }: { params: Promise<{ id:
       <section className="card noprint">
         <h2>{t("save")}</h2>
         <AgentForm agent={agent} currency={agency.currency} />
-        <form action={removeAgent} style={{ marginTop: 14 }}>
+        {agency.role === "owner" && <form action={removeAgent} style={{ marginTop: 14 }}>
           <input type="hidden" name="id" value={agent.id} />
           <ConfirmButton label={`${t("delete")} · ${agent.name}`} question={confirm("delete")} />
-        </form>
+        </form>}
       </section>
     </>
   );

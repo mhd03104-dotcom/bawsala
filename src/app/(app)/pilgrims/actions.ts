@@ -104,8 +104,9 @@ export async function updatePilgrim(_: ActionState, f: FormData): Promise<Action
 }
 
 export async function removePilgrim(f: FormData) {
-  const { db } = await requireAgency();
+  const { db, agency } = await requireAgency();
   const id = String(f.get("id") ?? "");
+  if (agency.role !== "owner") redirect(`/pilgrims/${id}`);
   const res = await deleteCustomer(db, id);
   revalidatePath("/", "layout");
   redirect(res.ok ? "/pilgrims" : `/pilgrims/${id}?blocked=1`);
@@ -134,6 +135,7 @@ export async function toggleCancel(f: FormData) {
 
 export async function addRefund(_: ActionState, f: FormData): Promise<ActionState> {
   const { db, agency } = await requireAgency();
+  if (agency.role !== "owner") return { error: "payments.errors.ownerOnly" };
   const res = await recordRefund(db, agency.id, {
     booking_id: String(f.get("booking_id") ?? ""),
     amount: num(f, "amount"),

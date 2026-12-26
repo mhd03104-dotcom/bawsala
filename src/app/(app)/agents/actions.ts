@@ -23,7 +23,8 @@ export async function editAgent(_: AgentState, f: FormData): Promise<AgentState>
 }
 
 export async function removeAgent(f: FormData) {
-  const { db } = await requireAgency();
+  const { db, agency } = await requireAgency();
+  if (agency.role !== "owner") return;
   // Bookings keep their history: the database sets their "sold by" back to direct.
   await deleteSubagent(db, String(f.get("id") ?? ""));
   revalidatePath("/", "layout");

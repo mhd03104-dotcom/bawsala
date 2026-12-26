@@ -1,8 +1,8 @@
 import type { Db } from "@/shared/supabase/server";
 import { selectIn } from "@/shared/supabase/batch";
 
-export type PaymentRow = { id: string; booking_id: string; amount: number; method: string; paid_at: string; receipt_no: number };
-const COLS = "id, booking_id, amount, method, paid_at, receipt_no";
+export type PaymentRow = { id: string; booking_id: string; amount: number; method: string; paid_at: string; receipt_no: number; created_by: string | null };
+const COLS = "id, booking_id, amount, method, paid_at, receipt_no, created_by";
 const num = (p: Record<string, unknown>) => ({ ...p, amount: Number(p.amount) }) as PaymentRow;
 
 export async function paidByBooking(db: Db, bookingIds: string[]): Promise<Map<string, number>> {

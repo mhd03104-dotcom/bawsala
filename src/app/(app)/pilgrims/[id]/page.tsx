@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { intlTag, type Locale } from "@/shared/i18n/locales";
 import { formatDate, formatMoney } from "@/shared/utils/dates";
+import { nationalityName } from "@/modules/customers";
 import { waNumber } from "@/modules/umrah";
 import { getPilgrim } from "../data";
 import { toggleDocument, toggleCancel } from "../actions";
@@ -14,12 +15,18 @@ export default async function PilgrimPage({ params, searchParams }: { params: Pr
   const { blocked, warn } = await searchParams;
   const data = await getPilgrim(id);
   if (!data) notFound();
-  const { agency, row, bookings, payments, availableTrips } = data;
+  const { agency, row, bookings, payments, availableTrips, authors } = data;
   const c = row.customer;
   const t = await getTranslations("pilgrims");
   const p = await getTranslations("payments");
   const r = await getTranslations("receipt");
-  const tag = intlTag((await getLocale()) as Locale);
+  const locale = (await getLocale()) as Locale;
+  const tag = intlTag(locale);
+  const tm = await getTranslations("team");
+  const author = (id: string | null) => {
+    const name = id && authors?.get(id);
+    return name ? ` · ${name === "owner" ? tm("owner") : name}` : "";
+  };
   const money = (n: number) => formatMoney(n, agency.currency, tag);
 
   const wa = waNumber(c.phone, agency.country);
@@ -90,6 +97,7 @@ export default async function PilgrimPage({ params, searchParams }: { params: Pr
                   [t("birthDate"), c.birth_date ? formatDate(c.birth_date, tag) : "—"],
                   [t("phone"), c.phone ? (wa ? <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" dir="ltr">{c.phone}</a> : <span dir="ltr">{c.phone}</span>) : "—"],
                   [t("family"), c.family_key ?? "—"],
+                  [t("nationality"), nationalityName(c.nationality, locale) ?? "—"],
                   [t("passportNo"), c.passport_no ?? "—"],
                   [
                     t("passportExpiry"),
@@ -169,7 +177,7 @@ export default async function PilgrimPage({ params, searchParams }: { params: Pr
                 </div>
               </details>
             )}
-            {paid > 0 && (
+            {paid > 0 && agency.role === "owner" && (
               <details style={{ marginTop: 10 }}>
                 <summary className="btn" style={{ display: "inline-flex" }}>{t("refund")}</summary>
                 <div style={{ marginTop: 10 }}>
@@ -204,7 +212,7 @@ export default async function PilgrimPage({ params, searchParams }: { params: Pr
                       <td>
                         <Link href={`/receipt/${x.id}`}>№ {x.receipt_no}</Link>
                         {x.amount < 0 && <span className="b warn" style={{ marginInlineStart: 6 }}>{r("refundTitle")}</span>}
-                        <div className="muted">{formatDate(x.paid_at, tag)}</div>
+                        <div className="muted">{formatDate(x.paid_at, tag)}{author(x.created_by)}</div>
                       </td>
                       <td>{p(`methods.${x.method}`)}</td>
                       <td className="n" style={x.amount < 0 ? { color: "var(--bad)" } : undefined}>{money(x.amount)}</td>

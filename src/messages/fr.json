@@ -39,7 +39,16 @@
     "checkEmail": "Vérifiez votre boîte mail : nous vous avons envoyé un lien pour confirmer votre compte.",
     "badLogin": "E-mail ou mot de passe incorrect. Vérifiez et réessayez.",
     "signupFailed": "Le compte n'a pas pu être créé. Vérifiez l'e-mail et le mot de passe, puis réessayez.",
-    "notConfigured": "La base de données n'est pas encore branchée. Ajoutez les clés Supabase dans .env.local."
+    "notConfigured": "La base de données n'est pas encore branchée. Ajoutez les clés Supabase dans .env.local.",
+    "joinTitle": "Rejoindre {agency}",
+    "joinSub": "{name}, créez votre accès pour commencer.",
+    "joinLoginSub": "{name}, connectez-vous pour rejoindre l'agence.",
+    "join": "Rejoindre l'agence",
+    "joinTaken": "{email} appartient déjà à {agency}. Un compte sert pour une seule agence : déconnectez-vous, puis utilisez une autre adresse.",
+    "joinOther": "Se déconnecter et utiliser une autre adresse",
+    "joinInvalidTitle": "Cette invitation ne fonctionne pas",
+    "joinInvalid": "Elle a déjà été utilisée, annulée, ou date de plus de 7 jours. Demandez un nouveau lien au propriétaire de l'agence.",
+    "continue": "Aller au tableau de bord"
   },
   "onboarding": {
     "title": "Créez votre agence",
@@ -244,7 +253,8 @@
       "booking": "Le dossier est enregistré, mais le pèlerin n'a pas été ajouté au groupe. Ajoutez-le ci-dessous.",
       "payment": "Le pèlerin est enregistré et inscrit au groupe, mais le versement n'a pas été enregistré. Saisissez-le ci-dessous.",
       "full": "Impossible de rétablir la réservation : le groupe est complet. Augmentez d'abord le nombre de places."
-    }
+    },
+    "nationality": "Nationalité"
   },
   "payments": {
     "title": "Paiements",
@@ -272,7 +282,8 @@
       "tooMuch": "Le montant dépasse le solde restant.",
       "method": "Choisissez un mode de paiement.",
       "saved": "Le paiement n'a pas pu être enregistré. Réessayez.",
-      "notEnabled": "Les remboursements ne sont pas encore activés sur la base de données (fichier 0004)."
+      "notEnabled": "Les remboursements ne sont pas encore activés sur la base de données (fichier 0004).",
+      "ownerOnly": "Seul le propriétaire de l'agence peut enregistrer un remboursement."
     }
   },
   "receipt": {
@@ -484,5 +495,31 @@
     "title": "Page introuvable",
     "text": "Ce lien est ancien ou mal saisi, ou le dossier a été supprimé.",
     "home": "Retour au tableau de bord"
+  },
+  "team": {
+    "title": "Équipe",
+    "sub": "Les employés font le travail quotidien : groupes, pèlerins, versements. Seul le propriétaire peut rembourser, supprimer, modifier l'agence et gérer l'équipe.",
+    "name": "Nom",
+    "role": "Accès",
+    "owner": "Propriétaire",
+    "staff": "Employé",
+    "pending": "Invité",
+    "expires": "Lien valable jusqu'au {date}",
+    "remove": "Retirer",
+    "removeAsk": "Retirer {name} ? Son accès est coupé immédiatement.",
+    "cancelInvite": "Annuler l'invitation",
+    "add": "Inviter un employé",
+    "invite": "Créer le lien d'invitation",
+    "linkTitle": "Lien prêt pour {name}",
+    "linkHint": "Envoyez-le uniquement à cette personne. Il marche une seule fois, pendant 7 jours, et ne sera plus affiché.",
+    "linkLabel": "Lien d'invitation",
+    "copy": "Copier le lien",
+    "copied": "Copié",
+    "whatsapp": "Envoyer par WhatsApp",
+    "message": "Bonjour {name}, voici votre lien pour rejoindre {agency} sur Bawsala : {link}",
+    "errors": {
+      "name": "Saisissez le nom de l'employé.",
+      "failed": "L'invitation n'a pas pu être créée. Réessayez."
+    }
   }
 }

@@ -9,7 +9,7 @@ import { CustomerFields } from "../CustomerFields";
 
 type TripOption = { id: string; name: string; price: number };
 
-export function NewPilgrimForm({ currency, trips, initialTrip }: { currency: string; trips: TripOption[]; initialTrip: string }) {
+export function NewPilgrimForm({ currency, trips, initialTrip, nationality, nationalities }: { nationality: string | null; nationalities: { value: string; label: string }[]; currency: string; trips: TripOption[]; initialTrip: string }) {
   const tr = useTranslations();
   const t = useTranslations("pilgrims");
   const p = useTranslations("payments");
@@ -25,7 +25,7 @@ export function NewPilgrimForm({ currency, trips, initialTrip }: { currency: str
         </p>
       )}
 
-      <CustomerFields />
+      <CustomerFields value={{ nationality }} nationalities={nationalities} />
 
       <fieldset className="card" style={{ margin: 0 }}>
         <legend>{t("booking")}</legend>

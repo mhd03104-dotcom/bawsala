@@ -3,7 +3,7 @@ import { selectAll, selectIn } from "@/shared/supabase/batch";
 import type { DocumentFlag, NewCustomer } from "../domain/customer";
 
 const COLS =
-  "id, first_name, last_name, first_name_ar, last_name_ar, sex, birth_date, phone, passport_no, passport_expiry, photo_ok, vaccine_ok, family_key";
+  "id, first_name, last_name, first_name_ar, last_name_ar, sex, birth_date, phone, nationality, passport_no, passport_expiry, photo_ok, vaccine_ok, family_key";
 
 export type CustomerFile = NewCustomer & { id: string };
 

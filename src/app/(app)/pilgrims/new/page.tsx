@@ -1,5 +1,6 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { requireAgency } from "@/modules/accounts";
+import { nationalityOptions, usualNationality } from "@/modules/customers";
 import { listCurrentTrips } from "@/modules/trips";
 import { todayISO } from "@/shared/utils/dates";
 import { NewPilgrimForm } from "./NewPilgrimForm";
@@ -20,6 +21,8 @@ export default async function NewPilgrimPage({ searchParams }: { searchParams: P
       </div>
       <NewPilgrimForm
         currency={agency.currency}
+        nationality={usualNationality(agency.country)}
+        nationalities={nationalityOptions(await getLocale(), agency.country)}
         trips={trips.map((x) => ({ id: x.id, name: x.name, price: x.price }))}
         initialTrip={trips.some((x) => x.id === trip) ? trip! : (trips[0]?.id ?? "")}
       />

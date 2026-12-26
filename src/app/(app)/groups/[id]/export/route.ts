@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { usualNationality } from "@/modules/customers";
 import { nusukCsv } from "@/modules/umrah";
 import { getGroup } from "../../data";
 
@@ -7,15 +8,14 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
   const { id } = await params;
   const g = await getGroup(id);
   if (!g) return new NextResponse("Not found", { status: 404 });
-  // Gulf agencies mostly send expatriates: guessing the agency's own nationality would put wrong data in Nusuk.
-  const nationality = { DZ: "DZA", MA: "MAR", TN: "TUN" }[g.agency.country] ?? "";
   const csv = nusukCsv(
     g.pilgrims.map((p) => ({
       last: p.customer.last_name,
       first: p.customer.first_name,
       sex: p.customer.sex,
       birth: p.customer.birth_date,
-      nationality,
+      // Older files have no nationality yet: use the usual one, or flag it.
+      nationality: p.customer.nationality ?? usualNationality(g.agency.country) ?? "MISSING",
       passport: p.customer.passport_no,
       expiry: p.customer.passport_expiry,
     })),

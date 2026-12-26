@@ -1,5 +1,5 @@
 import "server-only";
-import { requireAgency } from "@/modules/accounts";
+import { getTeam, requireAgency } from "@/modules/accounts";
 import { searchCustomers, getCustomer, type CustomerFile } from "@/modules/customers";
 import { getAllCustomerBookings, getBookingsForCustomers, type BookingRow } from "@/modules/bookings";
 import { getTrips, listCurrentTrips, type Trip } from "@/modules/trips";
@@ -57,11 +57,12 @@ export async function getPilgrim(id: string) {
   if (!customer) return null;
   const all = await getAllCustomerBookings(db, id);
   const bookings = all.filter((b) => b.status === "confirmed");
-  const [trips, paid, payments, openTrips] = await Promise.all([
+  const [trips, paid, payments, openTrips, team] = await Promise.all([
     getTrips(db, all.map((b) => b.trip_id)),
     paidByBooking(db, all.map((b) => b.id)),
     getPaymentsForBookings(db, all.map((b) => b.id)),
     listCurrentTrips(db, agency.id, today),
+    getTeam(db, agency.id),
   ]);
   const row = rowFor(customer, bookings, trips, paid, today);
   const bookedTripIds = new Set(all.map((b) => b.trip_id));
@@ -71,6 +72,8 @@ export async function getPilgrim(id: string) {
     row,
     bookings: all.map((b) => ({ booking: b, cancelled: b.status === "cancelled", trip: trips.get(b.trip_id) ?? null, paid: paid.get(b.id) ?? 0 })),
     payments: payments as PaymentRow[],
+    /** Who recorded each payment, once the agency has more than one person. */
+    authors: team.length > 1 ? new Map(team.map((m) => [m.user_id, m.full_name ?? (m.role === "owner" ? "owner" : null)])) : null,
     availableTrips: openTrips.filter((t) => t.departure_date >= today && !bookedTripIds.has(t.id)),
   };
 }

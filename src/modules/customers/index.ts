@@ -8,6 +8,7 @@ import { validateCustomer, type CustomerError, type NewCustomer } from "./domain
 import type { CustomerFile } from "./db/customers";
 
 export { byIds as getCustomers, byId as getCustomer, search as searchCustomers, setFlag as setDocumentFlag, type CustomerFile } from "./db/customers";
+export { nationalityName, nationalityOptions, usualNationality } from "./domain/nationality";
 export { parseCustomerForm, DOCUMENT_FLAGS, type NewCustomer, type DocumentFlag, type CustomerError } from "./domain/customer";
 
 export async function createCustomer(

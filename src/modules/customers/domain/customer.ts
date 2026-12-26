@@ -1,3 +1,5 @@
+import { isNationality } from "./nationality";
+
 export type NewCustomer = {
   first_name: string;
   last_name: string;
@@ -6,6 +8,7 @@ export type NewCustomer = {
   sex: "M" | "F";
   birth_date: string | null;
   phone: string | null;
+  nationality: string | null;
   passport_no: string | null;
   passport_expiry: string | null;
   photo_ok: boolean;
@@ -29,6 +32,7 @@ export function parseCustomerForm(f: FormData): NewCustomer {
     sex: s("sex") === "F" ? "F" : "M",
     birth_date: ISO.test(s("birth_date")) ? s("birth_date") : null,
     phone: opt("phone"),
+    nationality: isNationality(s("nationality")) ? s("nationality") : null,
     passport_no: opt("passport_no")?.toUpperCase().replace(/\s+/g, "") ?? null,
     passport_expiry: ISO.test(s("passport_expiry")) ? s("passport_expiry") : null,
     photo_ok: f.get("photo_ok") === "on",
