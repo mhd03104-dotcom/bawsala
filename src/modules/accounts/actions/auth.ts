@@ -52,6 +52,53 @@ export async function signUp(_: FormState, f: FormData): Promise<FormState> {
   redirect("/onboarding");
 }
 
+/** Sends the "choose a new password" email. The answer never says whether the account exists. */
+export async function requestReset(_: FormState, f: FormData): Promise<FormState> {
+  if (!supabaseEnv()) return { error: "notConfigured" };
+  const db = await createClient();
+  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const { error } = await db.auth.resetPasswordForEmail(read(f, "email"), { redirectTo: `${site}/reset` });
+  if (error) {
+    // Asked twice within a minute: the first email is on its way. (Only real accounts get this answer,
+    // so saying "wait" here would reveal which emails have one.)
+    if (error.status === 429 && error.message.startsWith("For security purposes")) return { info: "resetSent" };
+    if (error.status === 429) return { error: "resetWait" };
+    console.error("[accounts] reset email failed", error.code, error.message);
+    return { error: "resetNotSent" };
+  }
+  return { info: "resetSent" };
+}
+
+export type ResetState = { error?: string; verified?: boolean } | undefined;
+
+/**
+ * New password from the emailed link. The link is only used up here, when the form is sent:
+ * mail scanners that open links in advance would otherwise spend it before the person clicks.
+ */
+export async function resetPassword(prev: ResetState, f: FormData): Promise<ResetState> {
+  if (!supabaseEnv()) return { error: "notConfigured" };
+  const password = String(f.get("password") ?? "");
+  // The link works once. If only the password was refused, the session it opened is still there.
+  let verified = prev?.verified ?? false;
+  if (password.length < 8) return { error: "passwordHint", verified };
+  const db = await createClient();
+  if (!verified) {
+    const { error } = await db.auth.verifyOtp({ type: "recovery", token_hash: read(f, "token") });
+    if (error) return { error: "resetInvalid" };
+    verified = true;
+  }
+  const { error } = await db.auth.updateUser({ password });
+  if (error) {
+    if (error.code === "same_password") return { error: "resetSame", verified };
+    if (error.code === "weak_password") return { error: "resetWeak", verified };
+    console.error("[accounts] new password failed", error.code, error.message);
+    return { error: "resetFailed", verified };
+  }
+  // Whoever knew the old password is logged out everywhere else.
+  await db.auth.signOut({ scope: "others" });
+  redirect("/dashboard");
+}
+
 export async function signOut(f?: FormData) {
   const db = await createClient();
   // This device only: signing out must not log the owner out on their phone too.

@@ -45,6 +45,7 @@ export function AuthForm({ mode, invite }: { mode: "login" | "signup"; invite?: 
           />
           {!login && <small>{t("passwordHint")}</small>}
         </label>
+        {login && <p style={{ margin: 0, fontSize: 14 }}><Link href="/forgot">{t("forgot")}</Link></p>}
         <button className="btn pri big-btn" type="submit" disabled={pending}>
           {login ? t("login") : t("signup")}
         </button>
